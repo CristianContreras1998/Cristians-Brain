@@ -363,7 +363,7 @@
   .fdaily small{font-size:9.5px;color:var(--muted)}
   @media(max-width:420px){.fsum b{font-size:15.5px}.fkpi b{font-size:15px}.ffr>span{flex-basis:104px}.fmv{gap:8px;font-size:13px}}
   /* ===== Pantalla completa al entrar en cada app =====
-     Dentro de una app desaparece la barra de Cristian's Brain y solo
+     Dentro de una app desaparece la barra de Cristian's Brain y 
      queda el menú propio de esa app; se vuelve con la flecha de arriba. */
   body.in-app{padding-bottom:0;overflow:hidden}
   body.in-app #main-nav,body.in-app footer{display:none}
@@ -399,7 +399,7 @@
   .ffab{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 
   /* ===== Liquid Glass =====
-     Mismo contenido y estructura; solo cambia el material: superficies
+     Mismo contenido y estructura;  cambia el material: superficies
      translúcidas con desenfoque sobre un fondo con color, borde luminoso
      y reflejo superior, al estilo del cristal líquido de iOS. */
   :root{
@@ -623,9 +623,14 @@
     .backbtn{min-width:0;padding:0 10px 0 4px}
   }
   .ftoast{bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+  .view:not(.active){display:none!important}
+  .appview.active{background:var(--ambient);background-color:var(--bg)}
+  body.locked .wrap,body.locked #main-nav,body.locked #quick-wrap,body.locked footer{display:none!important}
+  #brain-login{background:var(--ambient)!important;background-color:var(--bg)!important;backdrop-filter:none!important}
 </style>
 </head>
-<body>
+<body class="locked">
 <div class="wrap">
 
   <!-- ============ HOY ============ -->
@@ -635,18 +640,18 @@
         <div class="brand">Cristian's Brain</div>
         <div class="date" id="today-date"></div>
         <h1 id="greeting">Hola</h1>
-        <p class="sub">Tu panel, tu dinero, tu comida, tu entreno y tus hábitos, tras iniciar sesión.</p>
+        <p class="sub">Tu panel, tu dinero, tu comida, tu entreno y tus hábitos.</p>
       </div>
-      <span class="pill"><i></i>Datos en Supabase · tras login</span>
+      <span class="pill"><i></i>Datos en Supabase</span>
     </div>
 
-    <div class="hero"><h2>Tu día en Cristian's Brain</h2><p>Entra con tu cuenta y tus datos se cargan desde Supabase.</p></div>
+    <div class="hero"><h2>Tu día en Cristian's Brain</h2><p>Todo lo que gestionas, en un  sitio.</p></div>
     </div>
 
     <section>
       <div class="sec-head"><h2>En tu radar</h2><span id="radar-count">Cargando…</span></div>
       <div class="card list" id="reminder-list"></div>
-      <p class="note">Tus recordatorios se cargan desde Supabase tras iniciar sesión.</p>
+      <p class="note">Toca un pendiente para marcarlo hecho.</p>
     </section>
 
     <section>
@@ -655,7 +660,7 @@
         <button class="card area" data-goto="dinero">
           <div class="area-top"><span class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>
           <div><h3>Dinero</h3><div class="kicker">Finanzas personales y familiares</div></div></div>
-          <div class="big">— <small>tras iniciar sesión</small></div><p>Mis Finanzas y Economía Familiar, con tus datos en Supabase.</p></button>
+          <div class="big">—</div><p>Mis Finanzas y Economía Familiar, con tus datos en Supabase.</p></button>
 
         <button class="card area" data-goto="comida">
           <div class="area-top"><span class="icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M2 11h20M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span>
@@ -665,7 +670,7 @@
         <button class="card area" data-goto="entreno">
           <div class="area-top"><span class="icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span>
           <div><h3>Entreno</h3><div class="kicker">Rutinas</div></div></div>
-          <div class="big">— <small>tras iniciar sesión</small></div>
+          <div class="big">—</div>
           <p>Tus rutinas se cargan desde tu cuenta.</p>
           <div class="bar blue"><i style="width:0%"></i></div>
           <div class="bar-meta"><span>Objetivo semanal</span><span>—</span></div>
@@ -674,7 +679,7 @@
         <button class="card area" data-goto="mas">
           <div class="area-top"><span class="icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
           <div><h3>Hábitos</h3><div class="kicker">Seguimiento diario</div></div></div>
-          <div class="big">— <small>tras iniciar sesión</small></div>
+          <div class="big">—</div>
           <p>Tu seguimiento se carga desde tu cuenta.</p>
           <div class="bar purple"><i style="width:0%"></i></div>
           <div class="bar-meta"><span>Hábitos de hoy</span><span>—</span></div>
@@ -707,24 +712,24 @@
       <span class="appbar-spacer" aria-hidden="true"></span>
     </div>
     <div class="appscroll"><div class="appcontent">
-    <p class="view-sub">Tu menú y tu lista de la compra se cargan desde tu cuenta tras iniciar sesión.</p>
+    <p class="view-sub">Menú semanal y lista de la compra.</p>
     <div class="hero orange">
       <h2>Menú y compra</h2>
-      <p>Sin datos hasta iniciar sesión.</p>
+      <p></p>
     </div>
     </div>
 
     
 
     <section>
-      <div class="sec-head"><h2>Básicos</h2><span>Tras iniciar sesión</span></div>
+      <div class="sec-head"><h2>Básicos</h2><span></span></div>
       <div class="card rows" id="food-basics"></div>
     </section>
 
     <section>
-      <div class="sec-head"><h2>Gasto acumulado</h2><span>Tras iniciar sesión</span></div>
+      <div class="sec-head"><h2>Gasto acumulado</h2><span></span></div>
       <div class="card rows" id="food-spend"></div>
-      <p class="note">Estos datos se cargan desde tu cuenta; sin sesión no se muestran.</p>
+      <p class="note"></p>
     </section>
     </div></div>
   </main>
@@ -737,17 +742,17 @@
       <span class="appbar-spacer" aria-hidden="true"></span>
     </div>
     <div class="appscroll"><div class="appcontent">
-    <p class="view-sub">Tus rutinas se cargan desde tu cuenta tras iniciar sesión.</p>
+    <p class="view-sub">Tus rutinas y ejercicios.</p>
     <div class="hero blue">
       <h2>Entreno</h2>
-      <p>Sin datos hasta iniciar sesión.</p>
+      <p></p>
     </div>
     </div>
 
     <section>
-      <div class="sec-head"><h2>Rutina</h2><span>Tras iniciar sesión</span></div>
+      <div class="sec-head"><h2>Rutina</h2><span></span></div>
       <div class="card list" id="workout-list"></div>
-      <p class="note">Sin sesión no se muestran ejercicios.</p>
+      <p class="note"></p>
     </section>
 
     
@@ -762,12 +767,12 @@
       <span class="appbar-spacer" aria-hidden="true"></span>
     </div>
     <div class="appscroll"><div class="appcontent">
-    <p class="view-sub">Tu seguimiento se carga desde tu cuenta tras iniciar sesión.</p>
+    <p class="view-sub">Tu seguimiento diario.</p>
 
     <section style="margin-top:0">
-      <div class="sec-head"><h2>Hábitos</h2><span>Tras iniciar sesión</span></div>
+      <div class="sec-head"><h2>Hábitos</h2><span></span></div>
       <div class="grid three" id="habits"></div>
-      <p class="note">Sin sesión no se muestra ningún registro.</p>
+      <p class="note"></p>
     </section>
 
     
@@ -776,7 +781,7 @@
     </div></div>
   </main>
 
-  <footer>Datos privados en tu cuenta.<br>Sin sesión no se muestra información personal.</footer>
+  <footer>Datos privados en tu cuenta.<br> no se muestra información personal.</footer>
 </div>
 
 <nav id="main-nav" aria-label="Secciones">
@@ -889,9 +894,9 @@
     var hp=document.getElementById("hero-pend"); if(hp) hp.textContent = pend;
     var hn=document.getElementById("hero-need"); if(hn) hn.textContent = need;
     document.getElementById("radar-count").textContent = reminders.length ?
-      pend + " pendientes · " + done + (done===1?" hecho":" hechos") + " hoy" : "Tras iniciar sesión";
+      pend + " pendientes · " + done + (done===1?" hecho":" hechos") + " hoy" : "";
     if(!reminders.length) document.getElementById("reminder-list").innerHTML =
-      '<div class="row"><div><b>Sin datos</b><span>Inicia sesión para cargar tus recordatorios.</span></div></div>';
+      '<div class="row"><div><b>Sin datos</b><span>Aún no hay recordatorios.</span></div></div>';
   }
   renderReminders();
   document.getElementById("reminder-list").addEventListener("click",function(e){
@@ -903,7 +908,7 @@
                  : "Desmarcado en esta vista.");
   });
 
-  var MF = {"accounts":[],"groups":[],"cats":[],"txs":[],"bud":{},"rec":[],"merch":{},"set":{}};
+  var MF = {"accounts":[],"groups":[],"cats":[],"catBud":{},"txs":[],"bud":{},"rec":[],"merch":{},"set":{}};
   var TODAY=new Date().toISOString().slice(0,10);
   var NOWY=new Date().getFullYear(), NOWM=new Date().getMonth();
   /* ===== Finanzas ===== */
@@ -1461,7 +1466,7 @@
     var h='<div class="fsect">Organización</div><div class="flist" style="margin:0">'+
       liRow("mf-rec","repeat","#5c7cfa","Recurrentes y próximos cargos",
         rec.length?rec.length+" recurrentes":"Sin recurrentes · próximos cargos de tus partidas")+
-      liRow("mf-conc","bank","#1098ad","Conciliación bancaria","Tras iniciar sesión")+
+      liRow("mf-conc","bank","#1098ad","Conciliación bancaria","")+
       liRow("mf-cats","grid","#37b24d","Categorías",
         MF.cats.filter(function(c){return c.t==="e";}).length+" de gasto · "+MF.cats.filter(function(c){return c.t==="i";}).length+" de ingreso")+
       liRow("mf-gobud","target","#1c7ed6","Presupuesto","Partidas y presupuesto por categorías")+'</div>';
@@ -1476,7 +1481,7 @@
       liRow("mf-restore","up","#1971c2","Restaurar copia","Reemplaza los datos por los de un archivo de copia")+
       liRow("mf-export","down","#1c7ed6","Exportar movimientos","Excel/CSV con todo tu historial")+
       liRow("mf-import","up","#1098ad","Importar movimientos","Desde un CSV o una copia JSON")+'</div>';
-    h+='<p class="fnote">Tus datos se cargan desde tu cuenta tras iniciar sesión: '+MF.txs.length+' movimientos, '+MF.accounts.length+' cuentas.</p>';
+    h+='<p class="fnote">Datos cargados: '+MF.txs.length+' movimientos, '+MF.accounts.length+' cuentas.</p>';
     return h;
   }
   function mfCatsView(){
@@ -1491,7 +1496,7 @@
       }).join("")+'</div>';
     }
     return block("Categorías de gasto","e")+block("Categorías de ingreso","i")+
-      '<p class="fnote">Toca una categoría para ver sus movimientos. Renombrar o crear categorías se hará en la app final, con tus datos guardados.</p>';
+      '<p class="fnote">Toca una categoría para ver sus movimientos. Renombrar o crear categorías se hará aquí, con tus datos guardados.</p>';
   }
   function mfRecView(){
     var rec=MF.rec||[],sb=mfSpentByItem(),h='<div class="fsect">Recurrentes</div>';
@@ -1518,7 +1523,7 @@
   }
   function mfConcView(){
     var banks=MF.banks||{},keys=Object.keys(banks),h="";
-    if(!keys.length)return emptyHTML("Sin bancos configurados","La conciliación se configura en la app final.");
+    if(!keys.length)return emptyHTML("Sin bancos configurados","La conciliación se configura aquí.");
     keys.forEach(function(k){
       var b=banks[k],last=b.last||{};
       h+='<div class="fcard"><h4>'+esc(b.n)+' → '+esc(accName(b.ac))+'</h4>'+
@@ -1526,11 +1531,11 @@
         '<div class="fkpi"><span>Cuadrados</span><b class="fok">'+(last.ok||0)+'</b></div>'+
         '<div class="fkpi"><span>Pendientes</span><b class="fwarn">'+(last.pend||0)+'</b></div></div>'+
         '<p class="fnote" style="margin:10px 0 0">Extracto del '+esc(last.from||"")+' al '+esc(last.to||"")+'. Los comercios que ya conoce ('+
-        Object.keys(MF.merch||{}).length+' reglas) se categorizan solos; lo demás te lo pregunta.</p></div>';
+        Object.keys(MF.merch||{}).length+' reglas) se categorizan s; lo demás te lo pregunta.</p></div>';
     });
     h+='<div class="fpad"><label class="fbtn pri" style="width:100%">Importar extracto del banco'+
       '<input type="file" id="mf-bank-file" accept=".csv,.txt" hidden></label>'+
-      '<p class="fnote" style="margin:10px 2px 0">En la  solo se lee el archivo para contar sus líneas; no se apunta ni se guarda nada.</p></div>';
+      '<p class="fnote" style="margin:10px 2px 0">En la   se lee el archivo para contar sus líneas; no se apunta ni se guarda nada.</p></div>';
     return h;
   }
   function mfBody(){
@@ -1552,7 +1557,7 @@
     if(bf)bf.addEventListener("change",function(){
       var f=bf.files[0];if(!f)return;
       f.text().then(function(t){
-        toast("Extracto leído: "+t.split(/\r?\n/).filter(Boolean).length+" líneas. En la app final se conciliará contra "+accName("a2")+".");
+        toast("Extracto leído: "+t.split(/\r?\n/).filter(Boolean).length+" líneas. Aquí se conciliará contra "+accName("a2")+".");
       });
     });
   }
@@ -1629,7 +1634,7 @@
       '<label class="ffr"><span>Nota</span><input type="text" id="ed-m" aria-label="Nota" value="'+esc(E.m)+'" placeholder="Opcional"></label>'+
       '</div>'+
       (E.id?'<div class="fpad"><button type="button" class="fbtn danger" style="width:100%" data-ed-del="1">Borrar movimiento</button></div>':"")+
-      '<p class="fnote">En esta  el cambio se aplica solo aquí dentro, para que pruebes el editor; .</p></div>';
+      '<p class="fnote">En esta  el cambio se aplica  aquí dentro, para que pruebes el editor; .</p></div>';
     var ov=openSheet(html,true);
     var body=ov.querySelector(".fshb"); if(body)body.scrollTop=prevScroll;
     ov.querySelector('[data-sh="close"]').addEventListener("click",closeSheet);
@@ -1794,7 +1799,7 @@
       '<div class="fcard"><div class="fhero"><div><span class="sub">Gastado en '+esc(p.label)+'</span><b class="big">'+fe(spent)+'</b>'+
       '<span class="sub">Presupuesto actual '+fe(bud)+'/mes</span></div>'+catIcon(catOf(catId))+'</div>'+meterHTML(bud?spent/bud:0,paceOfPeriod(p))+'</div>'+
       '<div class="fform"><label class="ffr"><span>Presupuesto/mes</span><input type="number" id="cb-amt" aria-label="Presupuesto mensual" step="0.01" min="0" inputmode="decimal" value="'+bud+'"></label></div>'+
-      '<p class="fnote">Editarlo aquí solo cambia esta .</p></div>',true);
+      '<p class="fnote">Editarlo aquí  cambia esta .</p></div>',true);
     ov.querySelector('[data-sh="close"]').addEventListener("click",closeSheet);
     ov.querySelector('[data-sh="save"]').addEventListener("click",function(){
       var v=parseFloat(document.getElementById("cb-amt").value.replace(",","."));
@@ -1826,7 +1831,7 @@
       return simpleSheet("Nueva cuenta",
         '<div class="fform" style="margin-top:10px"><label class="ffr"><span>Nombre</span><input type="text" id="na-n" aria-label="Nombre de la cuenta" placeholder="Mi cuenta"></label>'+
         '<label class="ffr"><span>Grupo</span><select id="na-g" aria-label="Grupo de la cuenta">'+MF.groups.map(function(g){return '<option value="'+g.id+'">'+esc(g.n)+'</option>';}).join("")+'</select></label></div>'+
-        '<p class="fnote">Se crea solo .</p>',
+        '<p class="fnote">Se crea .</p>',
         function(){
           var n=document.getElementById("na-n").value.trim();if(!n){toast("Ponle un nombre.");return;}
           var id="prevacc"+(++M.seq),a={id:id,n:n,g:document.getElementById("na-g").value,h:false};
@@ -1841,7 +1846,7 @@
         '<label class="ffr"><span>Importe</span><input type="number" id="nb-a" aria-label="Importe de la partida" step="0.01" min="0" inputmode="decimal" placeholder="0,00"></label>'+
         '<label class="ffr"><span>Categoría</span><select id="nb-c" aria-label="Categoría de la partida"><option value="">Sin categoría</option>'+
         MF.cats.filter(function(c){return c.t==="e";}).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.n)+'</option>';}).join("")+'</select></label></div>'+
-        '<p class="fnote">Se añade a '+esc(MES[M.m])+' '+M.y+', solo .'+
+        '<p class="fnote">Se añade a '+esc(MES[M.m])+' '+M.y+', .'+
         (MF.bud[key]?"":" Este mes aún no tiene plan de partidas: al crearla, el presupuesto de "+esc(MES[M.m])+" pasará a contar por partidas en vez de por categorías.")+'</p>',
         function(){
           var n=document.getElementById("nb-n").value.trim();
@@ -1858,7 +1863,7 @@
       var next=shiftM(M.y,M.m,1),nk=next.y+"-"+pad2(next.m+1);
       return simpleSheet("Copiar presupuesto",
         '<p class="fnote" style="margin-top:14px">Copiar las '+plan.items.length+' partidas de '+esc(MES[M.m])+' a '+esc(MES[next.m])+' '+next.y+
-        (MF.bud[nk]?", sustituyendo las que ya tiene":"")+', solo . Los gastos ya vinculados a partidas no se copian: las nuevas empiezan a cero.</p>',
+        (MF.bud[nk]?", sustituyendo las que ya tiene":"")+', . Los gastos ya vinculados a partidas no se copian: las nuevas empiezan a cero.</p>',
         function(){
           MF.bud[nk]={inc:plan.inc,items:plan.items.map(function(i,idx){
             return {id:"copy"+(++M.seq)+idx,n:i.n,a:i.a,c:i.c||"",o:i.o};})};
@@ -1931,7 +1936,7 @@
       simpleSheet(act==="mf-restore"?"Restaurar copia":"Importar movimientos",
         '<div class="fpad"><label class="fbtn pri" style="width:100%">Elegir archivo'+
         '<input type="file" id="mf-imp-file" accept=".json,.csv,.txt" hidden></label>'+
-        '<p class="fnote" style="margin:12px 2px 0">En la  el archivo solo se lee para comprobarlo; no reemplaza ni añade datos. En la app final, restaurar sustituye todos los datos por los de la copia.</p>'+
+        '<p class="fnote" style="margin:12px 2px 0">El archivo  se lee para comprobarlo; no reemplaza ni añade datos. Aquí, restaurar sustituye todos los datos por los de la copia.</p>'+
         '<p class="fnote" id="mf-imp-note"></p></div>');
       var f=document.getElementById("mf-imp-file");
       f.addEventListener("change",function(){
@@ -2007,9 +2012,9 @@
       return '<div class="ftop"><div class="fbar"><button type="button" class="fib" data-ef-act="search" aria-label="Buscar">'+ic("search")+'</button>'+mnav+
         '<button type="button" class="fib" data-ef-act="salir" aria-label="Cerrar sesión">'+ic("up")+'</button></div>'+
         segHTML("ef-txv",F.txv,[["day","Diario"],["cal","Calendario"],["mon","Mensual"]])+
-        '<div class="fsum"><div><span>Ingresos</span><b class="finc">—</b></div>'+
-        '<div><span>Gastos</span><b class="fexp">—</b></div>'+
-        '<div><span>Balance</span><b>—</b></div></div></div>';
+        (function(){var sm=efSums();return '<div class="fsum"><div><span>Ingresos</span><b class="finc">'+fm(sm.i)+'</b></div>'+
+        '<div><span>Gastos</span><b class="fexp">'+fm(sm.e)+'</b></div>'+
+        '<div><span>Balance</span><b>'+fm(sm.n)+'</b></div></div></div>';})();
     }
     if(F.tab==="st"){
       return '<div class="ftop"><div class="fbar"><span></span>'+mnav+
@@ -2036,41 +2041,43 @@
       (F.tab==="mo"?'<span></span>':'<button type="button" class="fib" data-ef-tab="mo" aria-label="Volver">‹</button>')+
       '<h3>'+esc(titles[F.tab]||"Más")+'</h3><span></span></div></div>';
   }
-  function efBanner(){
-    return '<div class="fbanner"><span class="fci" style="--k:var(--green)">'+ic("key")+'</span>'+
-      '<span style="flex:1"> sin sesión: la estructura y las reglas son las de tu app; las cifras llegarán de Supabase cuando entres con tu login en la app final. Aquí no hay números inventados.</span></div>';
+  function efBanner(){return "";}
+  function efMovsMes(){
+    if(!F.data) return [];
+    var pref=F.y+"-"+pad2(F.m+1);
+    var cats={}; (F.data.categorias||[]).forEach(function(c){cats[c.id]=c;});
+    var ctas={}; (F.data.cuentas||[]).forEach(function(c){ctas[c.id]=c.nombre;});
+    var out=[];
+    (F.data.gastos||[]).filter(function(g){return String(g.fecha).slice(0,7)===pref;}).forEach(function(g){
+      out.push({fecha:g.fecha,tipo:"e",importe:+g.importe||0,titulo:g.descripcion||g.concepto||(cats[g.categoria_id]||{}).nombre||"Gasto",sub:((cats[g.categoria_id]||{}).nombre||"")+(ctas[g.cuenta_id]?" · "+ctas[g.cuenta_id]:"")});
+    });
+    (F.data.movimientos||[]).filter(function(g){return String(g.fecha).slice(0,7)===pref;}).forEach(function(g){
+      out.push({fecha:g.fecha,tipo:g.tipo==="ingreso"?"i":"x",importe:+g.importe||0,titulo:g.descripcion||(g.tipo==="ingreso"?"Ingreso":"Traspaso"),sub:(ctas[g.origen_id]||"")+(ctas[g.destino_id]?" → "+ctas[g.destino_id]:"")});
+    });
+    return out.sort(function(a,b){return a.fecha<b.fecha?1:-1;});
   }
+  function efSums(){var i=0,e=0;efMovsMes().forEach(function(x){if(x.tipo==="i")i+=x.importe;else if(x.tipo==="e")e+=x.importe;});return{i:r2(i),e:r2(e),n:r2(i-e)};}
   function efDayView(){
-    if(F.txv==="cal"){
-      var first=F.y+"-"+pad2(F.m+1)+"-01",dim=new Date(F.y,F.m+1,0).getDate();
-      var h='<div class="fcal">'+["L","M","X","J","V","S","D"].map(function(x){return '<div class="fwh">'+x+'</div>';}).join("");
-      var lead=(pd(first).getDay()+6)%7,cells=lead,i;
-      for(i=0;i<lead;i++)h+='<div class="fcd out"></div>';
-      for(i=1;i<=dim;i++){
-        var d=F.y+"-"+pad2(F.m+1)+"-"+pad2(i);cells++;
-        h+='<button type="button" class="fcd '+(d===TODAY?"today":"")+' '+(d===F.cal?"sel":"")+'" data-ef-calday="'+d+'">'+
-          '<span class="d">'+i+'</span></button>';
-      }
-      for(i=0;i<(7-cells%7)%7;i++)h+='<div class="fcd out"></div>';
-      return efBanner()+h+'</div><div class="fempty small">Nada el '+esc(F.cal)+' .'+
-        '<div style="margin-top:12px"><button type="button" class="fbtn sec" data-ef-act="new">Añadir en este día</button></div></div>';
+    var movs=efMovsMes();
+    if(F.txv==="cal"||F.txv==="mon"){
+      if(!movs.length) return emptyHTML("Sin movimientos en este periodo","Apunta el primero con el botón +.");
     }
     if(F.txv==="mon"){
-      var rows=[],m;
-      for(m=11;m>=0;m--)rows.push(m);
-      return efBanner()+'<div class="flist" style="margin-top:10px">'+rows.map(function(mm){
-        return '<button type="button" class="fmrow" data-ef-gomonth="'+mm+'"><span><b>'+cap(MES[mm])+'</b></span>'+
-          '<span class="fmv"><span class="fnum finc">—</span><span class="fnum fexp">—</span><span class="fnum tot">—</span></span>'+
-          '<span class="fmb"><span><i style="width:0%;background:var(--blue)"></i></span><span><i style="width:0%;background:var(--rose)"></i></span></span></button>';
-      }).join("")+'</div><p class="fnote">Ingresos, gastos y balance de cada mes natural, desde Supabase.</p>';
+      var by={}; movs.forEach(function(x){by[x.fecha.slice(0,7)]=by[x.fecha.slice(0,7)]||{i:0,e:0}; if(x.tipo==="i")by[x.fecha.slice(0,7)].i+=x.importe; else if(x.tipo==="e")by[x.fecha.slice(0,7)].e+=x.importe;});
+      return '<div class="flist" style="margin-top:10px">'+Object.keys(by).sort().reverse().map(function(k){
+        return '<div class="fmrow"><span><b>'+cap(MES[+k.slice(5)-1])+' '+k.slice(0,4)+'</b></span><span class="fmv"><span class="fnum finc">'+fm(by[k].i)+'</span><span class="fnum fexp">'+fm(by[k].e)+'</span><span class="fnum tot">'+fm(by[k].i-by[k].e)+'</span></span></div>';
+      }).join("")+'</div>';
     }
-    return efBanner()+emptyHTML("Sin movimientos en este periodo",
-      "El libro único mezcla gastos e ingresos/traspasos de Supabase; el traspaso no cuenta como ingreso ni gasto. Pulsa + para ver el editor.")+
-      '<div class="fday"><div class="fdh"><b class="fdn">'+(+F.cal.slice(8))+'</b><span class="fwd"></span><span class="fmy">'+F.cal.slice(5,7)+'.'+F.cal.slice(0,4)+'</span></div>'+
-      '<div class="ftr"><span class="fci" style="--k:#8a8a8a">'+ic("swap")+'</span><span class="ftm"><b>Así se verá un traspaso</b>'+
-      '<small>Traspaso · Presupuesto: partida si lo marcas</small></span><span class="fta fmut">—</span></div>'+
-      '<div class="ftr"><span class="fci" style="--k:#ffa94d">🍜</span><span class="ftm"><b>Así se verá un gasto</b>'+
-      '<small>Comida · cuenta · Presupuesto: su partida</small></span><span class="fta fexp">—</span></div></div>';
+    var list=F.txv==="cal"?movs.filter(function(x){return x.fecha===F.cal;}):movs;
+    if(!list.length) return emptyHTML("Sin movimientos en este periodo","Apunta el primero con el botón +.");
+    var days={}; list.forEach(function(x){(days[x.fecha]=days[x.fecha]||[]).push(x);});
+    return Object.keys(days).sort().reverse().map(function(d){
+      var dt=pd(d);
+      return '<section class="fday"><div class="fdh"><b class="fdn">'+dt.getDate()+'</b><span class="fwd">'+WD[dt.getDay()]+'</span><span class="fmy">'+pad2(dt.getMonth()+1)+'.'+dt.getFullYear()+'</span></div>'+
+      days[d].map(function(x){
+        return '<div class="ftr"><span class="fci" style="--k:#8a8a8a">'+ic(x.tipo==="x"?"swap":x.tipo==="i"?"down":"up")+'</span><span class="ftm"><b>'+esc(x.titulo)+'</b><small>'+esc(x.sub)+'</small></span><span class="fta '+(x.tipo==="i"?"finc":x.tipo==="e"?"fexp":"")+'">'+(x.tipo==="i"?"+":x.tipo==="e"?"−":"")+fm(x.importe)+'</span></div>';
+      }).join("")+'</section>';
+    }).join("");
   }
   function efReparto(){
     var pos=function(v){var n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>0?n:0;};
@@ -2102,11 +2109,11 @@
     h+='<div class="fcard"><div class="fhero"><div><span class="sub">'+(F.sm==="y"?"Balance del año":"Presupuesto del mes")+'</span>'+
       '<b class="big">—</b><span class="sub">Gastado <span class="fexp fnum">—</span> · Queda <span class="fnum">—</span></span>'+
       '<span class="sub">Ingresos del hogar <span class="finc fnum">—</span> · Desvío fuera del presupuesto <span class="fnum">—</span></span></div>'+
-      '<span class="fchip">Sin sesión</span></div></div>';
+      '<span class="fchip"></span></div></div>';
     h+='<div class="fcard fkpis"><div class="fkpi"><span>¿Cubro lo que queda?</span><b>—</b></div>'+
       '<div class="fkpi"><span>Queda por pagar</span><b>'+(efPartidas().length?fm(efQuedaPorPagar()):"—")+'</b></div>'+
       '<div class="fkpi"><span>Comida · — de —</span><b>—</b></div></div>';
-    h+='<p class="fnote">«¿Cubro lo que queda?» sale solo de dos cuentas: <b>Pluxee</b> + <b>Abanca</b>, frente a lo que queda por pagar. '+
+    h+='<p class="fnote">«¿Cubro lo que queda?» sale  de dos cuentas: <b>Pluxee</b> + <b>Abanca</b>, frente a lo que queda por pagar. '+
       '«Queda por pagar» es el presupuesto aún no hecho, partida a partida: la marcada <b>pagada</b> aporta 0 aunque su ticket sea por menos, '+
       'y la no pagada, su importe menos lo apuntado de verdad en ella. El ahorro no cuenta: es un traspaso, no una factura.</p>';
     h+='<div class="fsect">Avisos</div><div class="flist" style="margin:0">'+
@@ -2122,7 +2129,7 @@
       segHTML("ef-repmode",F.repMode,[["proporcional","Proporcional"],["mitades","A medias"],["manual","A mano"]],"mini")+
       (F.repMode==="manual"?'<label class="ffr" style="padding:10px 0 0;border:0"><span style="flex:1">% de Persona 1</span>'+
         '<input id="ef-repporc" aria-label="Porcentaje de Persona 1" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="'+F.repPorc+'" style="flex:0 0 96px;background:var(--card2);border-radius:9px;padding:8px"></label>':"")+
-      '<label class="ffr" style="padding:10px 0 0;border:0"><span style="flex:1">Presupuesto del mes (prueba)</span>'+
+      '<label class="ffr" style="padding:10px 0 0;border:0"><span style="flex:1">Presupuesto del mes</span>'+
       '<input id="ef-pres" aria-label="Presupuesto del mes de prueba" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(F.presPrueba)+'" placeholder="De Supabase" style="flex:0 0 118px;background:var(--card2);border-radius:9px;padding:8px"></label>'+
       '<div style="margin:12px -14px -14px">'+F.personas.map(function(p,idx){
         var f=rep[idx];
@@ -2132,8 +2139,8 @@
           '<label>Pluxee comida<input type="number" min="0" step="0.01" inputmode="decimal" data-ef-pluxee="'+idx+'" value="'+esc(p.pluxee)+'" placeholder="0,00"></label></div></div>';
       }).join("")+'</div></div>';
     h+='<p class="fnote"><b>Transporte</b> es la Pluxee de cada uno: sale de su sueldo, es suya y no llega a la cuenta, así que se resta de lo que se lleva y pesa en el % de reparto a través del sueldo. '+
-      '<b>Pluxee comida</b> también sale del sueldo de uno, pero es gasto conjunto aparcado en su tarjeta: cuenta como parte de su aportación, así que solo baja lo que tiene que <b>transferir</b>. '+
-      'Prueba el reparto con tus cifras: no se guarda nada; en la app final los sueldos vienen de Supabase.</p>';
+      '<b>Pluxee comida</b> también sale del sueldo de uno, pero es gasto conjunto aparcado en su tarjeta: cuenta como parte de su aportación, así que  baja lo que tiene que <b>transferir</b>. '+
+      'Los sueldos vienen de Supabase.</p>';
     h+='<div class="fsect">Presupuesto contra gasto por categoría</div><div class="flist" style="margin:0">'+EF_TIPOS.map(function(t,idx){
       return '<div class="fbud"><span class="fbh"><span><span class="fci" style="--k:'+PAL[idx%PAL.length]+'">'+esc(t[1].slice(0,1))+'</span><b>'+esc(t[1])+'</b></span>'+
         '<span class="fnum"><b>—</b> <span class="fmut">/ —</span></span></span>'+meterHTML(0,null)+
@@ -2185,9 +2192,9 @@
       '<b class="big">'+(efPartidas().length?fe(t.spent):"—")+'</b>'+
       '<span class="sub">de '+(efPartidas().length?fe(t.plan):"—")+' · '+(efPartidas().length?NF0.format(ratio*100)+" %":"— %")+'</span></div>'+
       '<span class="fchip '+(efPartidas().length?(ratio>1?"bad":"good"):"")+'">'+
-      (efPartidas().length?(ratio>1?"Superado":"Vais bien"):"Sin sesión")+'</span></div>'+
+      (efPartidas().length?(ratio>1?"Superado":"Vais bien"):"")+'</span></div>'+
       '<div style="margin:12px 0 4px">'+meterHTML(ratio,null)+'</div>'+
-      '<div class="fbf"><span>'+(efPartidas().length?("Quedan "+fe(t.plan-t.spent)+" · Queda por pagar "+fe(efQuedaPorPagar())):"Las partidas del mes vendrán de Supabase")+'</span></div></div>';
+      '<div class="fbf"><span>'+(efPartidas().length?("Quedan "+fe(t.plan-t.spent)+" · Queda por pagar "+fe(efQuedaPorPagar())):"Sin partidas este mes")+'</span></div></div>';
     h+='<div class="fcard"><div class="fbh"><span>Ingresos previstos</span><button type="button" class="fpill" data-ef-act="gores">Apuntar sueldos</button></div>'+
       '<p class="fnote" style="margin:6px 0 0">Los ingresos previstos son la suma de los sueldos apuntados en Estad. → Quién pone qué.</p></div>';
     if(!efPartidas().length){
@@ -2226,10 +2233,10 @@
       lineSVG([{v:0,label:M3[ini.m]+" "+String(ini.y).slice(2)},
                {v:0,label:M3[mid.m]+" "+String(mid.y).slice(2)},
                {v:0,label:M3[F.m]+" "+String(F.y).slice(2)}])+
-      '<p class="fnote" style="margin:6px 0 0">Patrimonio recalculado en el cierre de cada mes; cada cuenta suma su saldo inicial y sus movimientos solo desde el mes en que se creó.</p></div>';
+      '<p class="fnote" style="margin:6px 0 0">Patrimonio recalculado en el cierre de cada mes; cada cuenta suma su saldo inicial y sus movimientos  desde el mes en que se creó.</p></div>';
     ["Efectivo","Cuentas","Tarjetas","Ahorros"].forEach(function(g){
       h+='<div class="fgrp"><div class="fgh"><span>'+g+'</span><b>—</b></div>'+
-        '<div class="facc"><span class="an fmut">Cuentas de este grupo, desde Supabase<small>Saldo = inicial + lo que entra − lo que sale − gastos pagados con ella</small></span><b>—</b></div></div>';
+        '<div class="facc"><span class="an fmut">Sin cuentas en este grupo<small>Saldo = inicial + lo que entra − lo que sale − gastos pagados con ella</small></span><b>—</b></div></div>';
     });
     h+='<div class="fcard"><h4>Ajuste de saldo visible</h4><p class="fnote" style="margin:0">Al ajustar una cuenta se apunta hoy la diferencia: ingreso con la nota «Ajuste de saldo» si falta dinero, o gasto en «Varios» si sobra. Nunca se toca el saldo en silencio.</p></div>';
     return h;
@@ -2257,7 +2264,7 @@
       '<input id="ef-sem-input" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Ej. 80" aria-label="Presupuesto semanal de comida en euros" '+
       'style="flex:1;min-width:110px;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:11px 12px;text-align:right">'+
       '<span class="fmut">€ / semana</span><button type="button" class="fbtn pri" data-ef-act="semsetall">Aplicar a todas</button></div>'+
-      '<p class="fnote" style="margin:8px 0 0">Si solo quieres cambiar una semana, tócala en la lista de abajo y pon su importe. «Repartir por días» reparte todo entre todas las semanas según sus días; «Regenerar semanas» conserva los importes a mano.</p></div>';
+      '<p class="fnote" style="margin:8px 0 0">Si  quieres cambiar una semana, tócala en la lista de abajo y pon su importe. «Repartir por días» reparte todo entre todas las semanas según sus días; «Regenerar semanas» conserva los importes a mano.</p></div>';
     h+='<div class="fsect">Semanas naturales de '+esc(MES[F.m])+'</div><div class="flist" style="margin:0">'+weeks.map(function(w){
       var pres=efSem().pres[w.n];
       return '<button type="button" class="fbud" data-ef-sem="'+w.n+'"><span class="fbh"><span><b>Semana '+w.n+'</b> '+
@@ -2268,7 +2275,7 @@
     h+='<div class="fbtns"><button type="button" class="fbtn sec" data-ef-act="semrep">Repartir por días</button>'+
       '<button type="button" class="fbtn sec" data-ef-act="semgen">Regenerar semanas</button></div>';
     h+='<div class="fcard"><h4>Fuera de presupuesto</h4><p class="fnote" style="margin:0">Las compras de comida marcadas como extra no cuentan en ninguna semana ni en el total gastado de comida.</p></div>';
-    h+='<div class="fsect">Compras del mes</div><p class="fnote">Aquí irán, por días, las compras de comida de Supabase.</p>';
+    h+='<div class="fsect">Compras del mes</div><p class="fnote">Compras de comida del mes, por días.</p>';
     return h;
   }
   function efHist(){
@@ -2318,7 +2325,7 @@
           prestamo:"Cuotas de préstamos",
           puntual:"Gasto normal, como Hoteles"}[t[0]])+'</small></span></div>';
     }).join("")+'</div>';
-    h+='<p class="fnote">Las categorías se pueden editar (nombre y tipo) y borrar desde aquí en la app final, con deshacer; renombrar no toca sus gastos.</p>';
+    h+='<p class="fnote">Las categorías se pueden editar (nombre y tipo) y borrar desde aquí aquí, con deshacer; renombrar no toca sus gastos.</p>';
     return h;
   }
   function efSubs(){
@@ -2333,7 +2340,7 @@
       '<div class="fpad"><button type="button" class="fbtn pri" style="width:100%" data-ef-act="login">Entrar</button>'+
       '<div class="fbtns" style="padding:10px 0 0"><button type="button" class="fbtn sec" data-ef-act="loglink">Enviar enlace por correo</button>'+
       '<button type="button" class="fbtn sec" data-ef-act="logreset">Cambiar de proyecto</button></div>'+
-      '<p class="fnote" style="margin:12px 2px 0">En la  no se inicia sesión ni se escribe ninguna contraseña. En la app final entrarás aquí con tu usuario de Supabase y verás vuestro hogar compartido.</p></div>';
+      '<p class="fnote" style="margin:12px 2px 0">Tu sesión ya está iniciada.</p></div>';
   }
   function efMore(){
     var h='<div class="fsect">La casa</div><div class="flist" style="margin:0">'+
@@ -2428,7 +2435,7 @@
       '<label class="ffr"><span>Extra</span><select id="ef-ed-x" aria-label="Extra">'+
         '<option value="0"'+(EE.extra==="0"?" selected":"")+'>No, cuenta en su partida</option>'+
         '<option value="1"'+(EE.extra==="1"?" selected":"")+'>Extra, no cuenta en ninguna</option></select></label>'+
-      '</div><p class="fnote">Editor de prueba sin sesión: si es un gasto y tiene partida (elegida o automática por su categoría), se apunta en ella y verás moverse «queda por pagar». Sin partida, o si es ingreso o traspaso, no se guarda nada: en la app final irá a Supabase.</p></div>';
+      '</div><p class="fnote">Editor: si es un gasto y tiene partida (elegida o automática por su categoría), se apunta en ella y verás moverse «queda por pagar». Sin partida, o si es ingreso o traspaso, no se guarda nada: aquí irá a Supabase.</p></div>';
     var ov=openSheet(html,true);
     var body=ov.querySelector(".fshb"); if(body)body.scrollTop=prevScroll;
     ov.querySelector('[data-sh="close"]').addEventListener("click",closeSheet);
@@ -2449,12 +2456,12 @@
       if(amt<0){toast("El importe va sin signo: el tipo ya dice si entra o sale.");return;}
       if(EE.t!=="e"){
         closeSheet();
-        toast((EE.t==="i"?"Ingreso":"Traspaso")+" de "+fe(amt)+": sin sesión no se guarda; en la app final irá a Supabase.");
+        toast((EE.t==="i"?"Ingreso":"Traspaso")+" de "+fe(amt)+":  no se guarda; aquí irá a Supabase.");
         return;
       }
       if(EE.extra==="1"){
         closeSheet();
-        toast("Gasto extra de "+fe(amt)+": no cuenta en ninguna partida y sin sesión no se guarda.");
+        toast("Gasto extra de "+fe(amt)+": no cuenta en ninguna partida y  no se guarda.");
         return;
       }
       var part=efPartidas().filter(function(x){return x.id===EE.partida;})[0]||
@@ -2466,14 +2473,14 @@
       }
       part.gastos.unshift({n:EE.n||"Gasto",a:r2(amt),d:EE.d});
       closeSheet();renderEF();
-      toast("Apuntado en «"+part.n+"», solo .");
+      toast("Apuntado en «"+part.n+"», .");
     });
   }
   function efSearch(){
     var ov=openSheet(sheetHead("Buscar","Cerrar")+'<div class="fshb"><div class="fpad">'+
       '<input class="search" id="ef-q" type="search" placeholder="Alquiler, luz, comida…" aria-label="Buscar en Economía Familiar" style="margin:0">'+
-      '</div><div id="ef-q-res"><p class="fnote">Sin sesión solo se puede buscar entre las partidas de prueba de '+esc(MES[F.m])+
-      '; en la app final buscará en todo vuestro libro de Supabase: concepto, nota, categoría y cuenta.</p></div></div>',true);
+      '</div><div id="ef-q-res"><p class="fnote">  se puede buscar entre las partidas de prueba de '+esc(MES[F.m])+
+      '; aquí buscará en todo vuestro libro de Supabase: concepto, nota, categoría y cuenta.</p></div></div>',true);
     ov.querySelector('[data-sh="close"]').addEventListener("click",closeSheet);
     var input=document.getElementById("ef-q");input.focus();
     input.addEventListener("input",function(){
@@ -2519,7 +2526,7 @@
       '<label class="ffr"><span>Importe</span><input type="number" id="ef-g-a" aria-label="Importe del gasto" step="0.01" min="0" inputmode="decimal" placeholder="0,00"></label></div></div>'+
       '<div class="fpad"><button type="button" class="fbtn sec" style="width:100%" id="ef-g-add">Añadir gasto a la partida</button></div>'+
       '<div class="fpad" style="padding-top:0"><button type="button" class="fbtn danger" style="width:100%" id="ef-bi-del">Borrar partida</button></div>'+
-      '<p class="fnote">Marcarla pagada no toca el presupuesto, ni el gasto, ni el reparto: solo pone su «queda por pagar» a cero y no esconde ningún gasto.</p></div>';
+      '<p class="fnote">Marcarla pagada no toca el presupuesto, ni el gasto, ni el reparto:  pone su «queda por pagar» a cero y no esconde ningún gasto.</p></div>';
     var ov=openSheet(html,true);
     ov.querySelector('[data-sh="close"]').addEventListener("click",closeSheet);
     ov.querySelector('[data-sh="save"]').addEventListener("click",function(){
@@ -2539,7 +2546,7 @@
       var v=parseFloat(document.getElementById("ef-g-a").value.replace(",","."));
       if(!isFinite(v)||v<=0){toast("Importe del gasto, por favor.");return;}
       p.gastos.unshift({n:n,a:r2(v),d:TODAY});
-      closeSheet(); renderEF(); toast("Gasto añadido a la partida, solo .");
+      closeSheet(); renderEF(); toast("Gasto añadido a la partida, .");
     });
   }
   function efAct(act){
@@ -2558,7 +2565,7 @@
         '<label class="ffr"><span>Importe</span><input type="number" id="ef-nb-a" aria-label="Importe de la partida" step="0.01" min="0" inputmode="decimal" placeholder="0,00"></label>'+
         '<label class="ffr"><span>Tipo</span><select id="ef-nb-t" aria-label="Tipo de partida">'+EF_TIPOS.map(function(t){return '<option value="'+t[0]+'">'+esc(t[1])+'</option>';}).join("")+'</select></label>'+
         '<label class="ffr"><span>Fija automática</span><select id="ef-nb-auto" aria-label="Fija automática"><option value="0">No</option><option value="1">Sí · sin gasto, cuenta el presupuesto</option></select></label></div>'+
-        '<p class="fnote">De prueba, solo : sirve para ver «queda por pagar» y la marca de pagada.</p>',
+        '<p class="fnote">De prueba,  : sirve para ver «queda por pagar» y la marca de pagada.</p>',
         function(){
           var n=document.getElementById("ef-nb-n").value.trim();
           var v=parseFloat(document.getElementById("ef-nb-a").value.replace(",","."));
@@ -2576,7 +2583,7 @@
       return simpleSheet("Copiar presupuesto",
         '<p class="fnote" style="margin-top:14px">Copiar las '+src.length+' partidas de prueba de '+esc(MES[F.m])+
         ' a '+esc(MES[next.m])+' '+next.y+(dst.length?", sustituyendo las "+dst.length+" que ya tiene":"")+
-        ', solo . Las copias empiezan sin gastos y sin marcar pagadas.</p>',
+        ', . Las copias empiezan sin gastos y sin marcar pagadas.</p>',
         function(){
           F.partidasByMonth[nk]=src.map(function(pt){
             return {id:"efp"+(++F.seq),n:pt.n,a:pt.a,tipo:pt.tipo,auto:pt.auto,pagada:false,gastos:[]};});
@@ -2595,8 +2602,8 @@
           closeSheet();renderEF();toast("Partidas de prueba de "+MES[F.m]+" borradas.");
         });
     }
-    if(act==="newacc"){toast("Las cuentas se crean contra Supabase en la app final.");return;}
-    if(act==="newsub"){toast("Las suscripciones se guardan en Supabase en la app final.");return;}
+    if(act==="newacc"){toast("Las cuentas se crean contra Supabase aquí.");return;}
+    if(act==="newsub"){toast("Las suscripciones se guardan en Supabase aquí.");return;}
     if(act==="histcsv"){toast("El CSV saldrá de vuestros meses de Supabase.");return;}
     if(act==="semsetall"){
       var inp=document.getElementById("ef-sem-input");
@@ -2649,7 +2656,7 @@
       simpleSheet("Restaurar copia",
         '<div class="fpad"><label class="fbtn pri" style="width:100%">Elegir archivo'+
         '<input type="file" id="ef-imp-file" accept=".json,.csv,.txt" hidden></label>'+
-        '<p class="fnote" style="margin:12px 2px 0">En la  el archivo solo se lee para comprobarlo; no reemplaza nada. En la app final, restaurar sustituye los datos por los de la copia.</p>'+
+        '<p class="fnote" style="margin:12px 2px 0">El archivo  se lee para comprobarlo; no reemplaza nada. Aquí, restaurar sustituye los datos por los de la copia.</p>'+
         '<p class="fnote" id="ef-imp-note"></p></div>');
       var ff=document.getElementById("ef-imp-file");
       ff.addEventListener("change",function(){
@@ -2743,7 +2750,7 @@
       '<span class="check" aria-hidden="true">'+checkSvg+'</span>'+
       '<span class="item-main"><span class="item-title">'+esc(x[0])+'</span>'+
       '<span class="item-meta">'+esc(x[1])+'</span></span></button>';
-  }).join(""):'<div class="row"><div><b>Sin datos</b><span>Inicia sesión para cargar tu rutina.</span></div></div>';
+  }).join(""):'<div class="row"><div><b>Sin datos</b><span>Aún no hay rutina cargada.</span></div></div>';
   document.getElementById("workout-list").addEventListener("click",function(e){
     var b=e.target.closest("[data-ex]");if(!b)return;
     var on=b.classList.toggle("done");
@@ -2757,7 +2764,55 @@
     return '<article class="card habit"><div class="streak">'+esc(h[1])+' <small>'+esc(h[2])+'</small></div>'+
       '<b>'+esc(h[0])+'</b><p>'+esc(h[3])+'</p>'+
       '<span class="state">Sin registrar hoy</span></article>';
-  }).join(""):'<article class="card habit"><b>Sin datos</b><p>Inicia sesión para cargar tu seguimiento.</p></article>';
+  }).join(""):'<article class="card habit"><b>Sin datos</b><p>Aún no hay hábitos cargados.</p></article>';
+
+  window.__brainSetMF=function(d){
+    if(!d) return;
+    if(d.cfg){MF.accounts=d.cfg.accounts||[];MF.groups=d.cfg.groups||[];MF.cats=Array.isArray(d.cfg.cats)?d.cfg.cats:[].concat(d.cfg.cats&&d.cfg.cats.e||[],d.cfg.cats&&d.cfg.cats.i||[]);MF.catBud=d.cfg.bud||{};MF.rec=d.cfg.rec||[];MF.merch=d.cfg.merch||{};MF.banks=d.cfg.banks||[];MF.set=Object.assign({},d.cfg.set||{});}
+    MF.txs=d.txs||[];MF.bud=d.bud||{};MF.pend=d.pend||[];
+    accById={};catById={};subName={};
+    MF.accounts.forEach(function(a){accById[a.id]=a;});
+    MF.cats.forEach(function(c){catById[c.id]=c;subName[c.id]={};(c.subs||[]).forEach(function(x){subName[c.id][x.id]=x.n;});});
+    M.ms=(MF.set&&MF.set.ms)||1;
+    renderMF();
+  };
+  window.__brainSetEF=function(data){
+    F.data=data;
+    var mesById={};(data.meses||[]).forEach(function(m){mesById[m.id]=m;});
+    var catBy={};(data.categorias||[]).forEach(function(c){catBy[c.id]=c;});
+    F.partidasByMonth={};
+    (data.partidas||[]).forEach(function(p){
+      var m=mesById[p.mes_id]; if(!m)return;
+      var k=m.anio+"-"+pad2(m.mes);
+      (F.partidasByMonth[k]=F.partidasByMonth[k]||[]).push({id:p.id,n:p.nombre||p.concepto||"Partida",a:+p.importe||+p.presupuesto||0,tipo:(catBy[p.categoria_id]||{}).tipo||p.tipo||"puntual",pagada:!!p.pagada,auto:!!p.automatica,gastos:[]});
+    });
+    var partById={};Object.keys(F.partidasByMonth).forEach(function(k){F.partidasByMonth[k].forEach(function(p){partById[p.id]=p;});});
+    (data.gastos||[]).forEach(function(g){var p=partById[g.partida_id];if(p)p.gastos.push({a:+g.importe||0,fecha:g.fecha,n:g.descripcion||""});});
+    var mesActual=(data.meses||[]).find(function(m){return m.anio===F.y&&m.mes===F.m+1;});
+    if((data.personas||[]).length){
+      F.personas=data.personas.map(function(per){
+        var ing=mesActual?(data.ingresos||[]).find(function(i){return i.mes_id===mesActual.id&&i.persona_id===per.id;}):null;
+        return {n:per.nombre||"Persona",sueldo:ing?ing.importe:"",trans:ing?ing.reservado:"",pluxee:ing?ing.pluxee:""};
+      });
+    }
+    if(mesActual&&mesActual.modo_reparto)F.repMode=mesActual.modo_reparto;
+    renderEF();
+  };
+  window.__brainSetReminders=function(rows){
+    reminders=(rows||[]).map(function(r){return{title:r.titulo,meta:[r.detalle,r.fecha].filter(Boolean).join(" · "),done:!!r.hecho,cls:r.estado==="te_necesita"?"urgent":"soon",tag:r.estado==="te_necesita"?"Te necesita":"Pendiente",id:r.id};});
+    renderReminders();
+  };
+  window.__brainSetHabits=function(rows,regs){
+    var hoy=TODAY;
+    habits=(rows||[]).map(function(h){
+      var reg=(regs||[]).find(function(r){return r.habito_id===h.id&&r.fecha===hoy;});
+      return [h.nombre,reg?reg.cantidad:0,"/ "+(h.objetivo||1)+(h.unidad?" "+h.unidad:""),""];
+    });
+    document.getElementById("habits").innerHTML=habits.length?habits.map(function(h){
+      return '<article class="card habit"><div class="streak">'+esc(h[1])+' <small>'+esc(h[2])+'</small></div><b>'+esc(h[0])+'</b></article>';
+    }).join(""):'<article class="card habit"><b>Sin hábitos</b><p>Aún no hay hábitos cargados.</p></article>';
+  };
+  window.__brainMF=MF;
 })();
 </script>
 
@@ -2780,22 +2835,46 @@
  var sb=window.supabase.createClient(SB_URL,SB_KEY);
  window.__brainSB=sb;
  var gate=document.getElementById("brain-login"), msg=document.getElementById("bl-msg");
- function applyMF(data){ if(!data) return; try{ var d=typeof data==="string"?JSON.parse(data):data;
-   if(d.cfg){ MF.accounts=d.cfg.accounts||[]; MF.groups=d.cfg.groups||[]; MF.cats=d.cfg.cats||[]; MF.rec=d.cfg.rec||[]; MF.merch=d.cfg.merch||{}; MF.set=Object.assign({},d.cfg.set||{}); }
-   MF.txs=d.txs||MF.txs||[]; MF.bud=d.bud||MF.bud||{};
-   document.dispatchEvent(new Event("brain-data")); location.hash=location.hash; }catch(e){} }
- async function load(){ var r=await sb.from("brain_estado").select("datos").eq("clave","mis_finanzas").maybeSingle();
-   if(r.data) applyMF(r.data.datos); gate.style.display="none"; }
- sb.auth.getSession().then(function(r){ if(r.data.session) load(); });
+ async function loadAll(){
+   var results=await Promise.all([
+     sb.from("brain_estado").select("datos").eq("clave","mis_finanzas").maybeSingle(),
+     sb.from("brain_recordatorios").select("*").order("fecha",{ascending:true,nullsFirst:false}),
+     sb.from("brain_habitos").select("*"),
+     sb.from("brain_habitos_registro").select("*"),
+     sb.from("hogares").select("*").limit(1),
+     sb.from("personas").select("*").order("orden"),
+     sb.from("categorias").select("*").order("orden"),
+     sb.from("meses").select("*").order("anio").order("mes"),
+     sb.from("partidas").select("*"),
+     sb.from("gastos").select("*").order("fecha"),
+     sb.from("ingresos").select("*"),
+     sb.from("movimientos").select("*").order("fecha"),
+     sb.from("cuentas").select("*").order("orden"),
+     sb.from("semanas").select("*"),
+     sb.from("suscripciones").select("*")
+   ]);
+   if(results[0].data) window.__brainSetMF(results[0].data.datos);
+   window.__brainSetReminders(results[1].data||[]);
+   window.__brainSetHabits(results[2].data||[],results[3].data||[]);
+   window.__brainSetEF({hogares:results[4].data,personas:results[5].data,categorias:results[6].data,meses:results[7].data,partidas:results[8].data,gastos:results[9].data,ingresos:results[10].data,movimientos:results[11].data,cuentas:results[12].data,semanas:results[13].data,suscripciones:results[14].data});
+   gate.style.display="none"; document.body.classList.remove("locked");
+ }
+ sb.auth.getSession().then(function(r){ if(r.data.session) loadAll(); });
  document.getElementById("brain-login-form").addEventListener("submit",async function(e){ e.preventDefault(); msg.textContent="Entrando…";
    var r=await sb.auth.signInWithPassword({email:document.getElementById("bl-email").value,password:document.getElementById("bl-pass").value});
    if(r.error){ msg.textContent="No se pudo entrar: "+r.error.message; return; }
    var f=document.getElementById("bl-import").files[0];
-   if(f){ var txt=await f.text(); var u=await sb.auth.getUser();
-     var ins=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:JSON.parse(txt)},{onConflict:"user_id,clave"});
-     if(ins.error){ msg.textContent="Login ok, pero la importación falló: "+ins.error.message; return; } }
-   load(); });
- window.__brainSaveMF=async function(){ var u=await sb.auth.getUser(); if(!u.data.user) return;
+   if(f){ try{
+     var datos=JSON.parse(await f.text());
+     if(!datos.cfg||!Array.isArray(datos.txs)) throw new Error("Esa copia no tiene el formato de Mis Finanzas.");
+     var u=await sb.auth.getUser();
+     var ins=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:datos},{onConflict:"user_id,clave"});
+     if(ins.error) throw ins.error;
+     msg.textContent="Copia importada.";
+   }catch(err){ msg.textContent="Login correcto, pero la importación falló: "+err.message; return; } }
+   loadAll(); });
+ window.__brainSaveMF=async function(){ var u=await sb.auth.getUser(); if(!u.data.user||!window.__brainMF) return;
+   var MF=window.__brainMF;
    await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:{cfg:{accounts:MF.accounts,groups:MF.groups,cats:MF.cats,rec:MF.rec,merch:MF.merch,set:MF.set},txs:MF.txs,bud:MF.bud}},{onConflict:"user_id,clave"}); };
 })();
 </script>
