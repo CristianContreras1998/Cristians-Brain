@@ -644,36 +644,106 @@
   .weather .w-ic svg{width:100%;height:100%}
   .weather b{font-size:1.7rem;letter-spacing:-.03em}
   .weather .w-meta{color:var(--muted);line-height:1.35}
-  .dash-wrap{max-width:760px;margin:0 auto;padding:18px 16px 120px}
-  .dash-head h2{font-size:1.9rem;letter-spacing:-.03em;margin:2px 0 14px}
-  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-  .dash-stat{padding:14px 10px;text-align:center}
-  .dash-stat b{display:block;font-size:1.5rem}
-  .dash-stat span{color:var(--muted);font-size:.78rem}
-  .dash-search{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
-  .dash-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-  .dash-filters button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:650}
-  .dash-filters button.on{background:var(--green);color:#fff;border-color:transparent}
-  .dash-item{display:flex;gap:12px;padding:15px 16px;border-bottom:1px solid var(--hairline,var(--line));align-items:flex-start}
-  .dash-item:last-child{border-bottom:0}
-  .dash-check{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;color:#fff;display:grid;place-items:center;padding:0}
-  .dash-check svg{width:16px;height:16px;opacity:0}
-  .dash-item.done .dash-check{background:var(--green);border-color:var(--green)}
+  .dash-wrap{max-width:768px;margin:0 auto;padding:16px 16px 110px}
+  @media(min-width:640px){.dash-wrap{padding-left:24px;padding-right:24px}}
+  .dash-date{font-size:14px;color:var(--muted)}
+  .dash-h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px;line-height:1.15}
+  .dash-sub{font-size:16px;color:var(--muted);margin:0}
+  .dash-revisar{margin-top:14px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#0071e3;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .dash-sec{margin-top:24px}
+  .dash-sec>h2{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:6px}
+  .dash-sec>h2 svg{width:16px;height:16px}
+  .dash-today-empty{font-size:16px;color:var(--muted)}
+  .dash-today-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .dash-today-chip{min-height:40px;border:0;border-radius:999px;padding:0 16px;background:rgba(255,179,64,.18);color:#ffb340;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+  .dash-addbtn{width:100%;min-height:48px;margin-top:24px;border:0;border-radius:16px;background:var(--card);color:#0a84ff;font:inherit;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  .dash-addbtn svg{width:20px;height:20px}
+  .dash-searchwrap{position:relative;margin-top:16px}
+  .dash-searchwrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+  .dash-search{width:100%;box-sizing:border-box;min-height:44px;padding:0 14px 0 40px;border-radius:12px;border:0;background:var(--card2);color:var(--ink);font:inherit;font-size:16px}
+  .dash-filters{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+  .dash-filters button{flex:none;min-height:40px;border:0;border-radius:999px;padding:0 16px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .dash-filters button.on{background:var(--ink);color:var(--bg)}
+  .dash-notice{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .dash-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .dash-item{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .dash-check{width:36px;height:36px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+  .dash-check svg{width:18px;height:18px;opacity:0}
+  .dash-item.done .dash-check{background:#1d7a3a;border-color:#1d7a3a}
   .dash-item.done .dash-check svg{opacity:1}
+  .dash-main{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+  .dash-title{font-size:16px;font-weight:500;line-height:1.3;overflow-wrap:break-word}
   .dash-item.done .dash-title{text-decoration:line-through;color:var(--muted)}
-  .dash-main{flex:1;min-width:0}
-  .dash-title{font-weight:750;line-height:1.3}
-  .dash-meta,.dash-origin{color:var(--muted);font-size:.88rem;line-height:1.4;margin-top:2px}
-  .dash-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-  .dash-tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--card2);color:var(--muted)}
-  .dash-tag.urgent{background:var(--rose-soft);color:var(--rose)}
-  .dash-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-  .dash-actions button{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:.82rem;font-weight:650}
-  .dash-form{padding:16px;margin-bottom:14px}
-  .dash-form h3{margin:0 0 10px}
-  .dash-form input,.dash-form select,.dash-form textarea{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;margin:5px 0}
-  .dash-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .dash-empty{padding:22px;text-align:center;color:var(--muted)}
+  .dash-detail{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .dash-origin{font-size:12px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:4px}
+  .dash-origin svg{width:13px;height:13px;flex:none}
+  .dash-origin b{color:var(--ink);font-weight:600}
+  .dash-row2{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .dash-pill{display:inline-flex;width:auto;font-size:12px;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--muted);font-weight:500}
+  .dash-pill.urgent{background:rgba(255,179,64,.18);color:#ffb340;font-weight:600}
+  .dash-pill.donepill{background:rgba(48,209,88,.16);color:#30d158;font-weight:600}
+  .dash-pill.area{color:var(--ink)}
+  .dash-datelabel{font-size:12px;color:var(--muted)}
+  .dash-asklink{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#0a84ff}
+  .dash-asklink svg{width:13px;height:13px}
+  .dash-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+  .dash-empty{margin-top:32px;text-align:center;font-size:16px;color:var(--muted)}
+  .dash-soon{background:var(--card);border-radius:16px;padding:0 16px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .dash-soon button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+  .dash-soon button:last-child{border-bottom:0}
+  .dash-soon .when{font-size:14px;color:var(--muted);flex:none}
+  .dash-foot{margin-top:40px}
+  .dash-foot p{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .dash-refresh{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--card);color:#0a84ff;font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .dash-refresh svg{width:16px;height:16px}
+  .dash-refresh:disabled{opacity:.55}
+  .dash-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+  @media(min-width:640px){.dash-overlay{align-items:center}}
+  .dash-sheet{width:100%;max-width:512px;max-height:88vh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:20px;box-sizing:border-box;backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+  @media(min-width:640px){.dash-sheet{border-radius:24px}}
+  .dash-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .dash-sheet-head h3{font-size:20px;font-weight:700;margin:0;line-height:1.25}
+  .dash-close{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--card2);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .dash-close svg{width:18px;height:18px}
+  .dash-pills{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .dash-pills .dash-datelabel{font-size:14px}
+  .dash-sheet-detail{font-size:16px;margin:16px 0 0;line-height:1.45}
+  .dash-block{margin-top:20px;border-radius:16px;background:var(--card2);padding:16px}
+  .dash-block h4{font-size:14px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+  .dash-block h4 svg{width:16px;height:16px}
+  .dash-block p{font-size:14px;margin:0;line-height:1.45}
+  .dash-block .foot{font-size:12px;color:var(--muted);margin-top:8px}
+  .dash-askblock{margin-top:16px;border-radius:16px;border:1px solid var(--line);padding:16px}
+  .dash-askblock h4{font-size:14px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+  .dash-askblock h4 svg{width:16px;height:16px}
+  .dash-askblock .expl{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.45}
+  .dash-sugg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .dash-sugg button{min-height:36px;border:0;border-radius:999px;background:var(--card2);color:var(--ink);padding:0 12px;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+  .dash-field label{display:block;font-size:14px;font-weight:500;color:var(--muted);margin:0 0 6px}
+  .dash-field input,.dash-field select,.dash-field textarea{width:100%;box-sizing:border-box;min-height:44px;border:0;border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+  .dash-askbtn{width:100%;min-height:44px;margin-top:12px;border:0;border-radius:12px;background:#0071e3;color:#fff;font:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  .dash-askbtn svg{width:16px;height:16px}
+  .dash-askbtn:disabled{opacity:.55}
+  .dash-preview{margin-top:12px;border-radius:12px;background:var(--card2);padding:12px;font-size:12px;color:var(--muted);line-height:1.5}
+  .dash-feedback{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.45}
+  .dash-sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+  .dash-donebtn{width:100%;min-height:48px;border:0;border-radius:16px;background:#1d7a3a;color:#fff;font:inherit;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  .dash-donebtn.undo{background:var(--card2);color:var(--ink)}
+  .dash-donebtn svg{width:20px;height:20px}
+  .dash-two{display:flex;gap:8px}
+  .dash-two button{flex:1;min-height:44px;border:0;border-radius:16px;background:var(--card2);color:var(--ink);font:inherit;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+  .dash-two button svg{width:16px;height:16px}
+  .dash-two button.del{color:#ff453a}
+  .dash-two button.del.confirm{background:#dc2626;color:#fff}
+  .dash-form{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+  .dash-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dash-originchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .dash-originchips button{min-height:32px;border:0;border-radius:999px;background:var(--card2);color:var(--ink);padding:0 12px;font:inherit;font-size:12px;cursor:pointer}
+  .dash-help{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .dash-formnote{font-size:14px;color:var(--muted);margin:0;line-height:1.45}
+  .dash-error{font-size:14px;color:#ff453a;margin:0}
+  .dash-savebtn{width:100%;min-height:48px;border:0;border-radius:16px;background:#0071e3;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .dash-savebtn:disabled{opacity:.55}
 </style>
 </head>
 <body class="locked">
@@ -749,42 +819,10 @@
   <main class="view appview" id="view-dashboard">
     <div class="appbar">
       <button type="button" class="backbtn" data-back aria-label="Volver a Inicio" title="Volver a Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Inicio</button>
-      <h2>Dashboard</h2>
       <span class="appbar-spacer" aria-hidden="true"></span>
     </div>
-    <div class="appscroll"><div class="dash-wrap">
-      <div class="dash-head"><h2>Cristian Dashboard</h2></div>
-      <section style="margin-top:0">
-        <div class="sec-head"><h2>Hoy de un vistazo</h2></div>
-        <div class="dash-stats" id="dash-stats"></div>
-        <div class="card list" id="dash-upcoming"></div>
-      </section>
-      <section>
-        <div class="sec-head"><h2>Próximamente</h2></div>
-        <div class="card list" id="dash-soon"></div>
-      </section>
-      <section>
-        <div class="sec-head"><h2>Pendientes</h2><span id="dash-count"></span></div>
-        <input class="dash-search" id="dash-search" type="search" placeholder="Buscar" aria-label="Buscar en el Dashboard">
-        <div class="dash-filters" id="dash-filters"></div>
-        <div class="card dash-form">
-          <h3>Añadir recordatorio</h3>
-          <input id="dash-new-title" placeholder="Título" aria-label="Título">
-          <textarea id="dash-new-detail" rows="2" placeholder="Detalle" aria-label="Detalle"></textarea>
-          <div class="dash-row">
-            <select id="dash-new-area" aria-label="Área"><option>Recordatorios</option><option>Compras</option><option>Recogidas</option><option>Restaurantes</option><option>Viajes</option><option>Dinero</option><option>Otros</option></select>
-            <select id="dash-new-status" aria-label="Estado"><option value="te_necesita">Te necesita</option><option value="en_curso">En curso</option><option value="en_seguimiento" selected>En seguimiento</option></select>
-          </div>
-          <div class="dash-row">
-            <input id="dash-new-date" type="date" aria-label="Fecha">
-            <input id="dash-new-origin" placeholder="Origen" aria-label="Origen">
-          </div>
-          <button type="button" class="set-btn pri" id="dash-add">Añadir</button>
-          <p class="set-msg" id="dash-msg" role="status"></p>
-        </div>
-        <div class="card list" id="dash-list"></div>
-      </section>
-    </div></div>
+    <div class="appscroll"><div class="dash-wrap" id="dash-root"></div></div>
+    <div id="dash-modal"></div>
   </main>
 
   <!-- ============ DINERO ============ -->
@@ -1077,91 +1115,341 @@
       '<div class="row"><div><b>Sin datos</b><span>Aún no hay recordatorios.</span></div></div>';
   }
 
-  var dashFilter="todos", dashQuery="";
+  /* ===== Dashboard: réplica exacta del Cristian Dashboard ===== */
+  var dashFilter="todo", dashQuery="", dashNotice="", dashModal=null, dashRefreshing=false;
+  var DASH_AREAS=["Recordatorios","Compras","Recogidas","Restaurantes","Viajes","Dinero","Otros"];
   var DASH_STATUS={te_necesita:"Te necesita",en_curso:"En curso",en_seguimiento:"En seguimiento"};
-  function dashDate(r){ if(!r.fecha) return ""; var d=new Date(r.fecha+"T12:00:00");
-    return d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}); }
+  var DASH_ICONS={
+    Recordatorios:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    Compras:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    Recogidas:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    Restaurantes:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    Viajes:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    Dinero:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+    Otros:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>',
+    Hechas:'<path d="M20 6 9 17l-5-5"/>'};
+  function dashIcon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(DASH_ICONS[name]||DASH_ICONS.Otros)+'</svg>';}
+  var DASH_SVG={
+    info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'};
+  function dashToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+  function dashMeta(){return window.__brainDashMeta||{};}
+  function dashLabel(r){
+    if(r.fecha_texto)return r.fecha_texto;
+    var m=(dashMeta().labels||{})[r.id]; if(m)return m;
+    if(!r.fecha)return "";
+    return new Date(r.fecha+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".","");
+  }
+  function dashDoneAt(r){return r.hecho_en||(dashMeta().doneAt||{})[r.id]||null;}
+  function dashCreatedAt(r){return r.creado_en||(dashMeta().createdAt||{})[r.id]||null;}
+  function dashFmtDone(r){var d=dashDoneAt(r); if(!d)return "Hecho";
+    var dt=new Date(d);
+    return "Hecho · "+dt.toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"Europe/Madrid"}).replace(".","")+", "+
+      dt.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});}
+  function dashRows(){return (window.__brainRemindersRaw||[]).slice();}
+  function dashSortedPend(rows){return rows.filter(function(r){return !r.hecho;}).sort(function(a,b){
+    if(!a.fecha&&!b.fecha)return String(a.id).localeCompare(String(b.id));
+    if(!a.fecha)return 1; if(!b.fecha)return -1;
+    return a.fecha.localeCompare(b.fecha)||String(a.id).localeCompare(String(b.id));});}
+  function dashSortedDone(rows){return rows.filter(function(r){return r.hecho;}).sort(function(a,b){
+    return String(dashDoneAt(b)||"").localeCompare(String(dashDoneAt(a)||""));});}
+  function dashMatches(r){
+    var q=dashQuery.trim().toLowerCase(); if(!q)return true;
+    return [r.titulo,r.detalle,r.area,r.origen].join(" ").toLowerCase().indexOf(q)>=0;}
+  function dashPill(r){
+    if(r.hecho)return '<span class="dash-pill donepill">'+esc(dashFmtDone(r))+'</span>';
+    return '<span class="dash-pill'+(r.estado==="te_necesita"?" urgent":"")+'">'+esc(DASH_STATUS[r.estado]||"En seguimiento")+'</span>';}
   function dashItemHTML(r){
-    var meta=[r.detalle,dashDate(r)].filter(Boolean).join(" · ");
-    return '<div class="dash-item'+(r.hecho?" done":"")+'">'+
-      '<button type="button" class="dash-check" data-dash-done="'+esc(r.id)+'" aria-label="'+(r.hecho?"Desmarcar":"Marcar como hecho")+': '+esc(r.titulo)+'">'+checkSvg+'</button>'+
-      '<div class="dash-main"><div class="dash-title">'+esc(r.titulo)+'</div>'+
-      (meta?'<div class="dash-meta">'+esc(meta)+'</div>':"")+
-      '<div class="dash-tags"><span class="dash-tag'+(r.estado==="te_necesita"&&!r.hecho?" urgent":"")+'">'+esc(r.hecho?"Hecho":(DASH_STATUS[r.estado]||"En seguimiento"))+'</span>'+
-      (r.area?'<span class="dash-tag">'+esc(r.area)+'</span>':"")+'</div>'+
-      (r.origen?'<div class="dash-origin">Origen: '+esc(r.origen)+'</div>':"")+
-      '<div class="dash-actions"><button type="button" data-dash-ask="'+esc(r.id)+'">Preguntar a Syl sobre esto</button>'+
-      '<button type="button" data-dash-edit="'+esc(r.id)+'">Editar</button>'+
-      '<button type="button" data-dash-del="'+esc(r.id)+'">Eliminar</button></div>'+
-      '</div></div>';
+    var label=dashLabel(r);
+    return '<li class="dash-item'+(r.hecho?" done":"")+'">'+
+      '<button type="button" class="dash-check" role="checkbox" aria-checked="'+(!!r.hecho)+'" data-dash-done="'+esc(r.id)+'" aria-label="'+(r.hecho?"Desmarcar como hecho: ":"Marcar como hecho: ")+esc(r.titulo)+'">'+DASH_SVG.check+'</button>'+
+      '<button type="button" class="dash-main" data-dash-open="'+esc(r.id)+'">'+
+      '<span class="dash-title">'+esc(r.titulo)+'</span>'+
+      (r.detalle?'<span class="dash-detail" style="display:block">'+esc(r.detalle)+'</span>':"")+
+      (r.origen?'<span class="dash-origin">'+DASH_SVG.info+'<span><b>Origen:</b> '+esc(r.origen)+'</span></span>':"")+
+      '<span class="dash-row2">'+dashPill(r)+
+      (label?'<span class="dash-datelabel">'+esc(label)+'</span>':"")+
+      '<span class="dash-asklink">'+DASH_SVG.msg+'Preguntar a Syl</span></span>'+
+      '</button></li>';
   }
   function renderDashboard(){
-    var rows=window.__brainRemindersRaw||[];
-    var pend=rows.filter(function(r){return !r.hecho;});
-    var by=function(st){return pend.filter(function(r){return r.estado===st;}).length;};
-    var st=document.getElementById("dash-stats"); if(!st) return;
-    st.innerHTML=[[by("te_necesita"),"Te necesita"],[by("en_curso"),"En curso"],[by("en_seguimiento"),"En seguimiento"],[rows.length-pend.length,"Hechos"]]
-      .map(function(x){return '<div class="card dash-stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join("");
-    var sorted=pend.slice().sort(function(a,b){return String(a.fecha||"9999").localeCompare(String(b.fecha||"9999"));});
-    var up=sorted.filter(function(r){return r.estado==="te_necesita";}).slice(0,5);
-    document.getElementById("dash-upcoming").innerHTML=up.length?up.map(dashItemHTML).join(""):'<div class="dash-empty">Nada te necesita ahora.</div>';
-    var soon=sorted.filter(function(r){return r.fecha;}).slice(0,5);
-    document.getElementById("dash-soon").innerHTML=soon.length?soon.map(dashItemHTML).join(""):'<div class="dash-empty">Sin fechas próximas.</div>';
-    var filters=[["todos","Todos"],["te_necesita","Te necesita"],["en_curso","En curso"],["en_seguimiento","En seguimiento"],["hechos","Hechos"],
-      ["Recordatorios","Recordatorios"],["Compras","Compras"],["Recogidas","Recogidas"],["Restaurantes","Restaurantes"],["Viajes","Viajes"],["Dinero","Dinero"],["Otros","Otros"]];
-    document.getElementById("dash-filters").innerHTML=filters.map(function(f){
-      return '<button type="button" class="'+(dashFilter===f[0]?"on":"")+'" data-dash-filter="'+esc(f[0])+'">'+esc(f[1])+'</button>';}).join("");
-    var q=dashQuery.toLowerCase();
-    var list=rows.filter(function(r){
-      if(dashFilter==="hechos"&&!r.hecho)return false;
-      if(DASH_STATUS[dashFilter]&&(r.hecho||r.estado!==dashFilter))return false;
-      if(!DASH_STATUS[dashFilter]&&dashFilter!=="todos"&&dashFilter!=="hechos"&&r.area!==dashFilter)return false;
-      if(q&&[r.titulo,r.detalle,r.area,r.origen].join(" ").toLowerCase().indexOf(q)<0)return false;
-      return true;
-    }).sort(function(a,b){return (a.hecho-b.hecho)||String(a.fecha||"9999").localeCompare(String(b.fecha||"9999"));});
-    document.getElementById("dash-list").innerHTML=list.length?list.map(dashItemHTML).join(""):'<div class="dash-empty">Sin elementos.</div>';
-    document.getElementById("dash-count").textContent=pend.length+" pendientes";
+    var root=document.getElementById("dash-root"); if(!root)return;
+    var rows=dashRows(), pend=dashSortedPend(rows), done=dashSortedDone(rows);
+    var counts={todo:pend.length,
+      te_necesita:pend.filter(function(r){return r.estado==="te_necesita";}).length,
+      en_curso:pend.filter(function(r){return r.estado==="en_curso";}).length,
+      en_seguimiento:pend.filter(function(r){return r.estado==="en_seguimiento";}).length,
+      hechas:done.length};
+    var hoy=dashToday();
+    var fechaCab=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Madrid"});
+    fechaCab=fechaCab.charAt(0).toUpperCase()+fechaCab.slice(1);
+    var h="";
+    h+='<div class="dash-date">'+esc(fechaCab)+'</div>';
+    if(counts.te_necesita>0){
+      h+='<h1 class="dash-h1">'+(counts.te_necesita===1?"1 cosa necesita tu atención":counts.te_necesita+" cosas necesitan tu atención")+'</h1>';
+      h+='<p class="dash-sub">Estoy siguiendo '+counts.todo+(counts.todo===1?" cosa":" cosas")+' por ti.</p>';
+      h+='<button type="button" class="dash-revisar" data-dash-revisar>Revisar '+counts.te_necesita+'</button>';
+    }else{
+      h+='<h1 class="dash-h1">Nada necesita tu atención</h1>';
+      h+='<p class="dash-sub">Estoy siguiendo '+counts.todo+(counts.todo===1?" cosa":" cosas")+' por ti, sin nada urgente.</p>';
+    }
+    var due=pend.filter(function(r){return r.fecha&&r.fecha<=hoy;});
+    h+='<section class="dash-sec"><h2>Hoy de un vistazo</h2>';
+    if(!due.length)h+='<div class="dash-today-empty">Hoy no vence nada de lo que sigo por ti.</div>';
+    else h+='<div class="dash-today-chips">'+due.map(function(r){
+      return '<button type="button" class="dash-today-chip" data-dash-open="'+esc(r.id)+'">'+(r.fecha<hoy?"Vencido · ":"")+esc(r.titulo)+'</button>';}).join("")+'</div>';
+    h+='</section>';
+    h+='<button type="button" class="dash-addbtn" data-dash-add>'+DASH_SVG.plus+'Añadir un recordatorio</button>';
+    h+='<div class="dash-searchwrap">'+DASH_SVG.search+'<input class="dash-search" id="dash-search" type="search" placeholder="Buscar…" aria-label="Buscar en el panel" value="'+esc(dashQuery)+'"></div>';
+    var filters=[["todo","Todo"],["te_necesita","Te necesita"],["en_curso","En curso"],["en_seguimiento","En seguimiento"],["hechas","Hechas"]];
+    h+='<div class="dash-filters" role="group" aria-label="Filtros">'+filters.map(function(f){
+      return '<button type="button" class="'+(dashFilter===f[0]?"on":"")+'" aria-pressed="'+(dashFilter===f[0])+'" data-dash-filter="'+f[0]+'">'+f[1]+' '+counts[f[0]]+'</button>';}).join("")+'</div>';
+    if(dashNotice)h+='<p class="dash-notice" role="status">'+esc(dashNotice)+'</p>';
+    var visPend=pend.filter(function(r){
+      if(dashFilter==="hechas")return false;
+      if(DASH_STATUS[dashFilter]&&r.estado!==dashFilter)return false;
+      return dashMatches(r);});
+    var visDone=done.filter(dashMatches);
+    if(dashFilter!=="hechas"){
+      DASH_AREAS.forEach(function(area){
+        var items=visPend.filter(function(r){return (r.area||"Otros")===area;});
+        if(!items.length)return;
+        h+='<section class="dash-sec"><h2>'+dashIcon(area)+esc(area)+' · '+items.length+'</h2><ul class="dash-list">'+items.map(dashItemHTML).join("")+'</ul></section>';
+      });
+      if(!visPend.length)h+='<div class="dash-empty">'+(dashQuery.trim()?"Nada coincide con tu búsqueda.":"No hay nada pendiente en esta vista. Todo hecho.")+'</div>';
+    }
+    if((dashFilter==="todo"||dashFilter==="hechas")&&visDone.length){
+      h+='<section class="dash-sec"><h2>'+dashIcon("Hechas")+'Hechas · '+visDone.length+'</h2><ul class="dash-list">'+visDone.map(dashItemHTML).join("")+'</ul>'+
+        '<p class="dash-note">Ya no te aviso de esto. El repaso de cada mañana retira las hechas de días anteriores.</p></section>';
+    }
+    if(dashFilter==="hechas"&&!visDone.length)h+='<div class="dash-empty">Todavía no has marcado nada como hecho.</div>';
+    if(dashFilter==="todo"&&!dashQuery.trim()){
+      var soon=pend.filter(function(r){return r.fecha&&r.fecha>hoy;}).slice(0,5);
+      if(soon.length){
+        h+='<section class="dash-sec"><h2>Próximamente</h2><div class="dash-soon">'+soon.map(function(r){
+          return '<button type="button" data-dash-open="'+esc(r.id)+'"><span>'+esc(r.titulo)+'</span><span class="when">'+esc(dashLabel(r))+'</span></button>';}).join("")+'</div></section>';
+      }
+    }
+    var last=(dashMeta().lastRefresh)||null;
+    h+='<div class="dash-foot"><p>'+(last?("Último repaso de la mañana: "+new Date(last).toLocaleDateString("es-ES",{day:"numeric",month:"short",timeZone:"Europe/Madrid"}).replace(".","")+", "+new Date(last).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"})+".")
+      :"El repaso de cada mañana limpia lo hecho y actualiza lo que vence.")+'</p>'+
+      '<button type="button" class="dash-refresh" data-dash-refresh'+(dashRefreshing?" disabled":"")+'>'+DASH_SVG.refresh+(dashRefreshing?"Haciendo el repaso…":"Hacer el repaso ahora")+'</button></div>';
+    root.innerHTML=h;
     var cc=document.getElementById("dash-card-count"); if(cc)cc.textContent=pend.length?pend.length+" pendientes":"—";
+    var search=document.getElementById("dash-search");
+    search.addEventListener("input",function(e){
+      var pos=e.target.selectionStart; dashQuery=e.target.value; renderDashboard();
+      var s2=document.getElementById("dash-search"); s2.focus(); try{s2.setSelectionRange(pos,pos);}catch(_){}});
+    renderDashModal();
   }
   window.__brainRenderDashboard=renderDashboard;
-  document.getElementById("dash-search").addEventListener("input",function(e){dashQuery=e.target.value;renderDashboard();});
-  document.getElementById("dash-filters").addEventListener("click",function(e){
-    var b=e.target.closest("[data-dash-filter]"); if(!b)return; dashFilter=b.dataset.dashFilter; renderDashboard();});
+  function dashFind(id){return dashRows().filter(function(x){return String(x.id)===String(id);})[0];}
+  function dashSync(){renderDashboard(); if(window.__brainSetReminders)window.__brainSetReminders(window.__brainRemindersRaw);}
+  function dashSaveMeta(){
+    if(window.__brainDashSaveMeta)window.__brainDashSaveMeta(dashMeta()).catch(function(){});}
+  async function dashToggle(r){
+    r.hecho=!r.hecho;
+    var meta=dashMeta(); meta.doneAt=meta.doneAt||{};
+    if(r.hecho)meta.doneAt[r.id]=new Date().toISOString(); else delete meta.doneAt[r.id];
+    window.__brainDashMeta=meta; dashSaveMeta(); dashSync();
+    try{ if(window.__brainDashUpdate)await window.__brainDashUpdate(r.id,{hecho:r.hecho,hecho_en:r.hecho?meta.doneAt[r.id]:null}); }
+    catch(_){ dashNotice="No se ha podido actualizar el elemento. Inténtalo de nuevo."; renderDashboard(); }
+  }
+  function dashAskMessage(r,q){
+    return "Syl, sobre «"+r.titulo+"»"+(r.origen?" (Origen: "+r.origen+")":"")+": "+(q||"¿Me puedes dar más detalle de esto?");}
+  function renderDashModal(){
+    var box=document.getElementById("dash-modal"); if(!box)return;
+    if(!dashModal){box.innerHTML="";return;}
+    var inner="";
+    if(dashModal.type==="detail"){
+      var r=dashFind(dashModal.id); if(!r){dashModal=null;box.innerHTML="";return;}
+      var label=dashLabel(r), created=dashCreatedAt(r);
+      var q=dashModal.question||"";
+      inner='<div class="dash-sheet-head"><h3>'+esc(r.titulo)+'</h3><button type="button" class="dash-close" data-dash-close aria-label="Cerrar">'+DASH_SVG.x+'</button></div>'+
+      '<div class="dash-pills"><span class="dash-pill area">'+esc(r.area||"Otros")+'</span>'+
+        (r.hecho?'<span class="dash-pill donepill">Hecho</span>':'<span class="dash-pill'+(r.estado==="te_necesita"?" urgent":"")+'">'+esc(DASH_STATUS[r.estado]||"En seguimiento")+'</span>')+
+        (label?'<span class="dash-datelabel">'+esc(label)+'</span>':"")+'</div>'+
+      (r.detalle?'<p class="dash-sheet-detail">'+esc(r.detalle)+'</p>':"")+
+      '<section class="dash-block" aria-label="Origen"><h4>'+DASH_SVG.info+'Origen</h4>'+
+        '<p>'+esc(r.origen||"Sin origen indicado todavía. Puedes añadirlo en Editar.")+'</p>'+
+        (created?'<p class="foot">De dónde se sacó esta información · En tu panel desde el '+esc(new Date(created).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Madrid"}))+'</p>':"")+'</section>'+
+      '<section class="dash-askblock" aria-label="Preguntar a Syl"><h4>'+DASH_SVG.msg+'Preguntar a Syl sobre esto</h4>'+
+        '<p class="expl">Escribe tu duda o toca una sugerencia. Se guarda aquí y se copia lista para pegarla en el chat.</p>'+
+        '<div class="dash-sugg">'+["¿De dónde salió esto?","¿Sigue vigente?","Dame más detalle","¿Qué tengo que hacer ahora?"].map(function(s){
+          return '<button type="button" data-dash-sugg="'+esc(s)+'">'+esc(s)+'</button>';}).join("")+'</div>'+
+        '<div class="dash-field"><label for="dash-ask-q">Tu pregunta</label>'+
+        '<textarea id="dash-ask-q" rows="3" placeholder="Ej.: ¿Puedes comprobar si esto sigue igual en mi correo?">'+esc(q)+'</textarea></div>'+
+        '<button type="button" class="dash-askbtn" data-dash-ask-send'+(dashModal.asking?" disabled":"")+'>'+DASH_SVG.copy+
+          (dashModal.asking?"Guardando…":dashModal.copied?"Copiada · Copiar de nuevo":"Guardar y copiar para preguntar en el chat")+'</button>'+
+        '<div class="dash-preview">Se enviará como: «'+esc(dashAskMessage(r,q.trim()))+'»</div>'+
+        (dashModal.feedback?'<p class="dash-feedback" role="status">'+esc(dashModal.feedback)+'</p>':"")+'</section>'+
+      '<div class="dash-sheet-actions">'+
+        '<button type="button" class="dash-donebtn'+(r.hecho?" undo":"")+'" data-dash-detail-done>'+DASH_SVG.check+(r.hecho?"Volver a ponerlo pendiente":"Marcar como hecho")+'</button>'+
+        '<div class="dash-two"><button type="button" data-dash-detail-edit>'+DASH_SVG.pencil+'Editar</button>'+
+        '<button type="button" class="del'+(dashModal.confirmDel?" confirm":"")+'" data-dash-detail-del>'+DASH_SVG.trash+(dashModal.confirmDel?"Confirmar eliminar":"Eliminar")+'</button></div></div>';
+    }else{
+      var f=dashModal.form;
+      inner='<div class="dash-sheet-head"><h3>'+(dashModal.type==="add"?"Añadir un recordatorio":"Editar")+'</h3>'+
+        '<button type="button" class="dash-close" data-dash-close aria-label="Cerrar">'+DASH_SVG.x+'</button></div>'+
+      '<form class="dash-form" id="dash-form">'+
+        '<div class="dash-field"><label for="df-title">Título</label><input id="df-title" placeholder="Ej.: Recoger el paquete de Amazon" value="'+esc(f.titulo)+'"></div>'+
+        '<div class="dash-grid2">'+
+          '<div class="dash-field"><label for="df-area">Área</label><select id="df-area">'+DASH_AREAS.map(function(a){
+            return '<option'+(f.area===a?" selected":"")+'>'+a+'</option>';}).join("")+'</select></div>'+
+          '<div class="dash-field"><label for="df-status">Estado</label><select id="df-status">'+Object.keys(DASH_STATUS).map(function(k){
+            return '<option value="'+k+'"'+(f.estado===k?" selected":"")+'>'+DASH_STATUS[k]+'</option>';}).join("")+'</select></div></div>'+
+        '<div class="dash-grid2">'+
+          '<div class="dash-field"><label for="df-date">Fecha</label><input id="df-date" type="date" value="'+esc(f.fecha||"")+'"></div>'+
+          '<div class="dash-field"><label for="df-label">Fecha en texto</label><input id="df-label" placeholder="Ej.: Antes del 20 dic" value="'+esc(f.fecha_texto||"")+'"></div></div>'+
+        '<div class="dash-field"><label for="df-origin">Origen — ¿de dónde se ha sacado?</label>'+
+          '<input id="df-origin" placeholder="Ej.: Chat con Syl · 11 dic, Gmail, Panel anterior…" value="'+esc(f.origen||"")+'">'+
+          '<div class="dash-originchips">'+["Chat con Syl","Gmail","Añadido por Cristian","Panel anterior · 11 dic 2026","Reserva / correo de confirmación"].map(function(c){
+            return '<button type="button" data-dash-origin-chip="'+esc(c)+'">'+esc(c)+'</button>';}).join("")+'</div>'+
+          '<p class="dash-help">Así sabrás siempre de dónde salió y podrás preguntarle a Syl sobre ello.</p></div>'+
+        '<div class="dash-field"><label for="df-detail">Detalle</label><textarea id="df-detail" rows="4" placeholder="Lo que haya que saber: lugar, código, precio…">'+esc(f.detalle||"")+'</textarea></div>'+
+        '<p class="dash-formnote">Al guardarlo queda en tu panel al momento, y puedes marcarlo como hecho cuando lo completes.</p>'+
+        (dashModal.error?'<p class="dash-error" role="alert">'+esc(dashModal.error)+'</p>':"")+
+        '<button type="submit" class="dash-savebtn"'+(dashModal.saving?" disabled":"")+'>'+(dashModal.saving?"Guardando…":"Guardar")+'</button>'+
+      '</form>';
+    }
+    box.innerHTML='<div class="dash-overlay" data-dash-overlay><div class="dash-sheet" role="dialog" aria-modal="true">'+inner+'</div></div>';
+    var form=document.getElementById("dash-form");
+    if(form)form.addEventListener("submit",dashSubmitForm);
+    var aq=document.getElementById("dash-ask-q");
+    if(aq)aq.addEventListener("input",function(e){
+      dashModal.question=e.target.value; dashModal.copied=false;
+      var r2=dashFind(dashModal.id);
+      var prev=box.querySelector(".dash-preview");
+      if(prev&&r2)prev.textContent="Se enviará como: «"+dashAskMessage(r2,e.target.value.trim())+"»";});
+  }
+  async function dashSubmitForm(e){
+    e.preventDefault();
+    var titulo=document.getElementById("df-title").value.trim();
+    if(!titulo){dashModal.error="Escribe un título para poder guardarlo.";renderDashModal();return;}
+    var row={titulo:titulo,
+      area:document.getElementById("df-area").value,
+      estado:document.getElementById("df-status").value,
+      fecha:document.getElementById("df-date").value||null,
+      fecha_texto:document.getElementById("df-label").value.trim()||null,
+      origen:document.getElementById("df-origin").value.trim(),
+      detalle:document.getElementById("df-detail").value.trim()||null};
+    dashModal.saving=true; dashModal.error=""; renderDashModal();
+    try{
+      if(dashModal.type==="add"){
+        if(!row.origen)row.origen="Añadido por Cristian desde el panel";
+        row.hecho=false;
+        var saved=window.__brainDashAdd?await window.__brainDashAdd(row):Object.assign({id:Date.now()},row);
+        window.__brainRemindersRaw=dashRows().concat([saved]);
+        var meta=dashMeta(); meta.labels=meta.labels||{}; meta.createdAt=meta.createdAt||{};
+        if(row.fecha_texto)meta.labels[saved.id]=row.fecha_texto;
+        meta.createdAt[saved.id]=saved.creado_en||new Date().toISOString();
+        window.__brainDashMeta=meta; dashSaveMeta();
+        dashModal=null; dashNotice="Añadido a tu panel."; dashSync();
+      }else{
+        var r=dashFind(dashModal.id); Object.assign(r,row);
+        var meta2=dashMeta(); meta2.labels=meta2.labels||{};
+        if(row.fecha_texto)meta2.labels[r.id]=row.fecha_texto; else delete meta2.labels[r.id];
+        window.__brainDashMeta=meta2; dashSaveMeta();
+        if(window.__brainDashUpdate)await window.__brainDashUpdate(r.id,row);
+        dashModal=null; dashSync();
+      }
+    }catch(_){
+      dashModal.saving=false; dashModal.error="No se ha podido guardar el elemento. Inténtalo de nuevo."; renderDashModal();
+    }
+  }
+  async function dashAsk(r,q){
+    dashModal.asking=true; renderDashModal();
+    var msg=dashAskMessage(r,q);
+    var meta=dashMeta(); meta.questions=meta.questions||[];
+    meta.questions.push({itemId:r.id,title:r.titulo,source:r.origen||"",question:q||"¿Me puedes dar más detalle de esto?",askedAt:new Date().toISOString()});
+    window.__brainDashMeta=meta;
+    var saved=true;
+    try{ if(window.__brainDashSaveMeta)await window.__brainDashSaveMeta(meta); }catch(_){ saved=false; }
+    var copied=false;
+    try{ await navigator.clipboard.writeText(msg); copied=true; }
+    catch(_){
+      try{ var ta=document.createElement("textarea"); ta.value=msg; document.body.appendChild(ta);
+        ta.select(); copied=document.execCommand("copy"); ta.remove(); }catch(__){}
+    }
+    dashModal.asking=false; dashModal.copied=copied;
+    dashModal.feedback=!saved?"No se ha podido guardar tu pregunta. Inténtalo de nuevo.":
+      copied?"Pregunta guardada y copiada. Pégala en el chat y te respondo sobre este elemento.":
+      "Pregunta guardada. Escríbeme en el chat: "+msg;
+    renderDashModal();
+  }
+  async function dashRefresh(){
+    if(dashRefreshing)return; dashRefreshing=true; renderDashboard();
+    var hoy=dashToday(), rows=dashRows(), retiradas=0, pasan=0;
+    try{
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i];
+        if(r.hecho){
+          var d=dashDoneAt(r);
+          var dia=d?new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(d)):null;
+          if(dia&&dia<hoy){
+            if(window.__brainDashDelete)await window.__brainDashDelete(r.id);
+            window.__brainRemindersRaw=dashRows().filter(function(x){return String(x.id)!==String(r.id);});
+            retiradas++;
+          }
+        }else if(r.fecha&&r.fecha<=hoy&&r.estado!=="te_necesita"){
+          r.estado="te_necesita"; pasan++;
+          if(window.__brainDashUpdate)await window.__brainDashUpdate(r.id,{estado:"te_necesita"});
+        }
+      }
+      var meta=dashMeta(); meta.lastRefresh=new Date().toISOString();
+      window.__brainDashMeta=meta; dashSaveMeta();
+      dashNotice="Repaso hecho: "+retiradas+" hechas retiradas y "+pasan+" pasan a necesitarte.";
+    }catch(_){ dashNotice="No se ha podido hacer el repaso. Inténtalo de nuevo."; }
+    dashRefreshing=false; dashSync();
+  }
   document.getElementById("view-dashboard").addEventListener("click",async function(e){
-    var rows=window.__brainRemindersRaw||[];
-    var done=e.target.closest("[data-dash-done]"),ask=e.target.closest("[data-dash-ask]"),
-        edit=e.target.closest("[data-dash-edit]"),del=e.target.closest("[data-dash-del]");
-    var id=(done||ask||edit||del||{}).dataset&&(done?done.dataset.dashDone:ask?ask.dataset.dashAsk:edit?edit.dataset.dashEdit:del.dataset.dashDel);
-    if(!id)return;
-    var r=rows.filter(function(x){return String(x.id)===String(id);})[0]; if(!r)return;
-    if(done){ r.hecho=!r.hecho; renderDashboard(); if(window.__brainSetReminders)window.__brainSetReminders(rows);
-      if(window.__brainDashUpdate)await window.__brainDashUpdate(r.id,{hecho:r.hecho}); }
-    if(ask){ var txt="Sobre esto de mi Dashboard: «"+r.titulo+"»"+(r.detalle?" — "+r.detalle:"")+(r.fecha?" ("+r.fecha+")":"")+". ";
-      try{await navigator.clipboard.writeText(txt);toast("Copiado. Pégalo en el chat con Syl.");}
-      catch(_){window.prompt("Copia este mensaje para Syl:",txt);} }
-    if(edit){ var t=window.prompt("Título",r.titulo); if(t===null)return;
-      var d=window.prompt("Detalle",r.detalle||""); if(d===null)return;
-      r.titulo=t;r.detalle=d; renderDashboard(); if(window.__brainSetReminders)window.__brainSetReminders(rows);
-      if(window.__brainDashUpdate)await window.__brainDashUpdate(r.id,{titulo:t,detalle:d}); }
-    if(del){ if(!window.confirm("¿Eliminar «"+r.titulo+"»?"))return;
-      window.__brainRemindersRaw=rows.filter(function(x){return String(x.id)!==String(id);});
-      renderDashboard(); if(window.__brainSetReminders)window.__brainSetReminders(window.__brainRemindersRaw);
-      if(window.__brainDashDelete)await window.__brainDashDelete(id); }
-  });
-  document.getElementById("dash-add").addEventListener("click",async function(){
-    var title=document.getElementById("dash-new-title").value.trim();
-    var msg=document.getElementById("dash-msg");
-    if(!title){msg.textContent="Escribe un título.";return;}
-    var row={titulo:title,detalle:document.getElementById("dash-new-detail").value.trim()||null,
-      area:document.getElementById("dash-new-area").value,estado:document.getElementById("dash-new-status").value,
-      fecha:document.getElementById("dash-new-date").value||null,hecho:false,
-      origen:document.getElementById("dash-new-origin").value.trim()||"Añadido por ti"};
-    msg.textContent="Guardando…";
-    try{ var saved=window.__brainDashAdd?await window.__brainDashAdd(row):row;
-      window.__brainRemindersRaw=(window.__brainRemindersRaw||[]).concat([saved]);
-      document.getElementById("dash-new-title").value="";document.getElementById("dash-new-detail").value="";
-      msg.textContent="Añadido."; renderDashboard(); if(window.__brainSetReminders)window.__brainSetReminders(window.__brainRemindersRaw);
-    }catch(err){msg.textContent="No se pudo guardar: "+err.message;}
+    var t=e.target;
+    if(t.closest("[data-dash-revisar]")){dashFilter="te_necesita";renderDashboard();return;}
+    var filt=t.closest("[data-dash-filter]");
+    if(filt){dashFilter=filt.dataset.dashFilter;renderDashboard();return;}
+    if(t.closest("[data-dash-add]")){
+      dashModal={type:"add",form:{titulo:"",area:"Otros",estado:"en_seguimiento",fecha:"",fecha_texto:"",origen:"",detalle:""}};
+      renderDashModal();return;}
+    if(t.closest("[data-dash-refresh]")){dashRefresh();return;}
+    var doneBtn=t.closest("[data-dash-done]");
+    if(doneBtn){var r1=dashFind(doneBtn.dataset.dashDone); if(r1)dashToggle(r1); return;}
+    var open=t.closest("[data-dash-open]");
+    if(open){dashModal={type:"detail",id:open.dataset.dashOpen,question:"",copied:false,confirmDel:false};renderDashModal();return;}
+    if(t.closest("[data-dash-close]")){dashModal=null;renderDashModal();return;}
+    if(t.hasAttribute&&t.hasAttribute("data-dash-overlay")){dashModal=null;renderDashModal();return;}
+    if(!dashModal)return;
+    var sugg=t.closest("[data-dash-sugg]");
+    if(sugg){var r2=dashFind(dashModal.id); if(r2){dashModal.question=sugg.dataset.dashSugg;dashAsk(r2,sugg.dataset.dashSugg);} return;}
+    if(t.closest("[data-dash-ask-send]")){
+      var r3=dashFind(dashModal.id);
+      var q=(document.getElementById("dash-ask-q")||{}).value||"";
+      if(r3)dashAsk(r3,q.trim()); return;}
+    if(t.closest("[data-dash-detail-done]")){
+      var r4=dashFind(dashModal.id); if(r4)await dashToggle(r4); renderDashModal(); return;}
+    if(t.closest("[data-dash-detail-edit]")){
+      var r5=dashFind(dashModal.id); if(!r5)return;
+      dashModal={type:"edit",id:r5.id,form:{titulo:r5.titulo,area:r5.area||"Otros",estado:r5.estado||"en_seguimiento",
+        fecha:r5.fecha||"",fecha_texto:dashLabel(r5),origen:r5.origen||"",detalle:r5.detalle||""}};
+      renderDashModal();return;}
+    if(t.closest("[data-dash-detail-del]")){
+      if(!dashModal.confirmDel){dashModal.confirmDel=true;renderDashModal();return;}
+      var id=dashModal.id;
+      try{
+        if(window.__brainDashDelete)await window.__brainDashDelete(id);
+        window.__brainRemindersRaw=dashRows().filter(function(x){return String(x.id)!==String(id);});
+        dashModal=null; dashSync();
+      }catch(_){ dashNotice="No se ha podido eliminar el elemento. Inténtalo de nuevo."; dashModal=null; renderDashboard(); }
+      return;}
+    var chip=t.closest("[data-dash-origin-chip]");
+    if(chip){var inp=document.getElementById("df-origin"); if(inp)inp.value=chip.dataset.dashOriginChip; return;}
   });
   renderReminders(); renderDashboard();
   document.getElementById("reminder-list").addEventListener("click",function(e){
@@ -3124,10 +3412,17 @@
  var SB_URL="https://wsegcdrgntqvnafzbimt.supabase.co", SB_KEY="sb_publishable_9DGm9h5B7BE_CSta4Frxyg_-_fJO-EK";
  var sb=window.supabase.createClient(SB_URL,SB_KEY);
  window.__brainSB=sb;
+ function dashStrip(row){ var o=Object.assign({},row); delete o.fecha_texto; delete o.hecho_en; return o; }
  window.__brainDashAdd=async function(row){ var u=await sb.auth.getUser(); if(!u.data.user) throw new Error("Inicia sesión primero.");
    var r=await sb.from("brain_recordatorios").insert(Object.assign({user_id:u.data.user.id},row)).select().single();
-   if(r.error) throw r.error; return r.data; };
- window.__brainDashUpdate=async function(id,patch){ var r=await sb.from("brain_recordatorios").update(patch).eq("id",id); if(r.error) throw r.error; };
+   if(r.error){ r=await sb.from("brain_recordatorios").insert(Object.assign({user_id:u.data.user.id},dashStrip(row))).select().single(); }
+   if(r.error) throw r.error; return Object.assign({},row,r.data); };
+ window.__brainDashUpdate=async function(id,patch){ var r=await sb.from("brain_recordatorios").update(patch).eq("id",id);
+   if(r.error){ r=await sb.from("brain_recordatorios").update(dashStrip(patch)).eq("id",id); }
+   if(r.error) throw r.error; };
+ window.__brainDashSaveMeta=async function(meta){ var u=await sb.auth.getUser(); if(!u.data.user) return;
+   var r=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"dashboard_meta",datos:meta},{onConflict:"user_id,clave"});
+   if(r.error) throw r.error; };
  window.__brainDashDelete=async function(id){ var r=await sb.from("brain_recordatorios").delete().eq("id",id); if(r.error) throw r.error; };
 
  var gate=document.getElementById("brain-login"), msg=document.getElementById("bl-msg");
@@ -3170,9 +3465,11 @@
      sb.from("movimientos").select("*").order("fecha"),
      sb.from("cuentas").select("*").order("orden"),
      sb.from("semanas").select("*"),
-     sb.from("suscripciones").select("*")
+     sb.from("suscripciones").select("*"),
+     sb.from("brain_estado").select("datos").eq("clave","dashboard_meta").maybeSingle()
    ]);
    if(results[0].data) window.__brainSetMF(results[0].data.datos);
+   window.__brainDashMeta=(results[15]&&results[15].data&&results[15].data.datos)||{};
    window.__brainSetReminders(results[1].data||[]);
    window.__brainSetHabits(results[2].data||[],results[3].data||[]);
    window.__brainSetEF({hogares:results[4].data,personas:results[5].data,categorias:results[6].data,meses:results[7].data,partidas:results[8].data,gastos:results[9].data,ingresos:results[10].data,movimientos:results[11].data,cuentas:results[12].data,semanas:results[13].data,suscripciones:results[14].data});
