@@ -2824,17 +2824,50 @@
   <input id="bl-email" type="email" required placeholder="Correo" autocomplete="username" style="width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff">
   <input id="bl-pass" type="password" required placeholder="Contraseña" autocomplete="current-password" style="width:100%;box-sizing:border-box;margin:0 0 14px;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff">
   <button style="width:100%;padding:13px;border:0;border-radius:14px;font-weight:700;background:#30d158;color:#06280f">Entrar</button>
+  <button id="bl-forgot" type="button" style="width:100%;margin-top:10px;padding:6px;border:0;background:none;color:#fff;text-decoration:underline;font-size:14px;cursor:pointer">He olvidado mi contraseña</button>
   <p id="bl-msg" style="min-height:20px;margin:12px 0 0"></p>
   <label style="display:block;margin-top:8px;font-size:14px;opacity:.9">Primera vez: importa tu copia de datos
    <input id="bl-import" type="file" accept="application/json" style="display:block;margin-top:6px"></label>
  </form>
+ <form id="brain-recovery-form" style="display:none;width:min(92vw,360px);padding:28px;border-radius:28px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-family:system-ui">
+  <h1 style="margin:0 0 6px;font-size:24px">Nueva contraseña</h1>
+  <p style="margin:0 0 18px;opacity:.85">Escribe tu contraseña nueva para Cristian's Brain.</p>
+  <input id="br-pass" type="password" required minlength="6" placeholder="Contraseña nueva" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff">
+  <input id="br-pass2" type="password" required minlength="6" placeholder="Repite la contraseña" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin:0 0 14px;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff">
+  <button style="width:100%;padding:13px;border:0;border-radius:14px;font-weight:700;background:#30d158;color:#06280f">Guardar contraseña</button>
+  <p id="br-msg" style="min-height:20px;margin:12px 0 0"></p>
+ </form>
 </div>
 <script>
 (function(){
+ var loginForm=document.getElementById("brain-login-form"), recoveryForm=document.getElementById("brain-recovery-form"), rmsg=document.getElementById("br-msg");
+ var recovering=/type=recovery/.test(location.hash);
+ function showRecovery(){ recovering=true; loginForm.style.display="none"; recoveryForm.style.display="block"; document.getElementById("brain-login").style.display="flex"; }
+ if(recovering) showRecovery();
  var SB_URL="https://wsegcdrgntqvnafzbimt.supabase.co", SB_KEY="sb_publishable_9DGm9h5B7BE_CSta4Frxyg_-_fJO-EK";
  var sb=window.supabase.createClient(SB_URL,SB_KEY);
  window.__brainSB=sb;
  var gate=document.getElementById("brain-login"), msg=document.getElementById("bl-msg");
+ sb.auth.onAuthStateChange(function(event){ if(event==="PASSWORD_RECOVERY") showRecovery(); });
+ document.getElementById("bl-forgot").addEventListener("click",async function(){
+   var email=document.getElementById("bl-email").value.trim();
+   if(!email){ msg.textContent="Escribe primero tu correo y vuelve a tocar «He olvidado mi contraseña»."; document.getElementById("bl-email").focus(); return; }
+   msg.textContent="Enviando el correo de restablecimiento…";
+   var r=await sb.auth.resetPasswordForEmail(email,{redirectTo:"https://cristiancontreras1998.github.io/Cristians-Brain/"});
+   if(r.error){ msg.textContent="No se pudo enviar el correo: "+r.error.message; return; }
+   msg.textContent="Si ese correo tiene cuenta, te llegará un enlace para poner una contraseña nueva. Revisa tu bandeja de entrada y el correo no deseado.";
+ });
+ recoveryForm.addEventListener("submit",async function(e){ e.preventDefault();
+   var p1=document.getElementById("br-pass").value, p2=document.getElementById("br-pass2").value;
+   if(p1.length<6){ rmsg.textContent="La contraseña debe tener al menos 6 caracteres."; return; }
+   if(p1!==p2){ rmsg.textContent="Las contraseñas no coinciden. Revísalas e inténtalo otra vez."; return; }
+   rmsg.textContent="Guardando la contraseña nueva…";
+   var r=await sb.auth.updateUser({password:p1});
+   if(r.error){ rmsg.textContent="No se pudo guardar: "+r.error.message+" Pide un enlace nuevo desde «He olvidado mi contraseña»."; return; }
+   rmsg.textContent="Contraseña actualizada. Entrando…";
+   recovering=false; history.replaceState(null,"",location.pathname);
+   loadAll();
+ });
  async function loadAll(){
    var results=await Promise.all([
      sb.from("brain_estado").select("datos").eq("clave","mis_finanzas").maybeSingle(),
@@ -2859,7 +2892,7 @@
    window.__brainSetEF({hogares:results[4].data,personas:results[5].data,categorias:results[6].data,meses:results[7].data,partidas:results[8].data,gastos:results[9].data,ingresos:results[10].data,movimientos:results[11].data,cuentas:results[12].data,semanas:results[13].data,suscripciones:results[14].data});
    gate.style.display="none"; document.body.classList.remove("locked");
  }
- sb.auth.getSession().then(function(r){ if(r.data.session) loadAll(); });
+ sb.auth.getSession().then(function(r){ if(r.data.session&&!recovering) loadAll(); });
  document.getElementById("brain-login-form").addEventListener("submit",async function(e){ e.preventDefault(); msg.textContent="Entrando…";
    var r=await sb.auth.signInWithPassword({email:document.getElementById("bl-email").value,password:document.getElementById("bl-pass").value});
    if(r.error){ msg.textContent="No se pudo entrar: "+r.error.message; return; }
