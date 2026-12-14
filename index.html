@@ -627,6 +627,16 @@
   .view:not(.active){display:none!important}
   .appview.active{background:var(--ambient);background-color:var(--bg)}
   body.locked .wrap,body.locked #main-nav,body.locked #quick-wrap,body.locked footer{display:none!important}
+  .set-card{padding:18px;margin-bottom:14px}
+  .set-card h3{margin:0 0 4px;font-size:1.05rem}
+  .set-card p{color:var(--muted);margin:0 0 14px;line-height:1.45;font-size:.93rem}
+  .set-btn{display:block;width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;margin-top:10px;text-align:center}
+  .set-btn.pri{background:var(--green);color:#fff;border-color:transparent}
+  .set-btn.danger{color:var(--rose);border-color:var(--rose)}
+  .set-field{display:block;margin-top:12px;font-weight:650}
+  .set-field input,.set-field select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit}
+  .set-msg{min-height:22px;color:var(--muted);margin:12px 2px 0;line-height:1.45}
+  .set-email{font-weight:800;word-break:break-all}
   #brain-login{background:var(--ambient)!important;background-color:var(--bg)!important;backdrop-filter:none!important}
 </style>
 </head>
@@ -684,6 +694,11 @@
           <div class="bar purple"><i style="width:0%"></i></div>
           <div class="bar-meta"><span>Hábitos de hoy</span><span>—</span></div>
         </button>
+
+        <button class="card area" data-goto="ajustes">
+          <div class="area-top"><span class="icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+          <div><h3>Ajustes</h3><div class="kicker">Cuenta, datos y configuración</div></div></div>
+          <p>Importar y exportar copias, cambiar la contraseña y cerrar sesión.</p></button>
       </div>
     </section>
 
@@ -781,6 +796,68 @@
     </div></div>
   </main>
 
+  <!-- ============ AJUSTES ============ -->
+  <main class="view appview" id="view-ajustes">
+    <div class="appbar">
+      <button type="button" class="backbtn" data-back aria-label="Volver a Hoy" title="Volver a Hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Hoy</button>
+      <h2>Ajustes</h2>
+      <span class="appbar-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="appscroll"><div class="appcontent">
+    <p class="view-sub">Tu cuenta, tus datos y la configuración de la app.</p>
+
+    <section style="margin-top:0"><div class="card set-card">
+      <h3>Cuenta</h3>
+      <p>Sesión iniciada como <span class="set-email" id="set-email">—</span></p>
+      <button type="button" class="set-btn danger" id="set-signout">Cerrar sesión</button>
+    </div></section>
+
+    <section><div class="card set-card">
+      <h3>Importar datos</h3>
+      <p>Importa tu copia JSON de Mis Finanzas. Se guarda en Supabase y sustituye los datos actuales de Mis Finanzas; te pediré confirmación antes.</p>
+      <label class="set-btn pri">Importar copia de Mis Finanzas
+        <input type="file" id="set-import-mf" accept="application/json,.json" hidden></label>
+      <p>También puedes restaurar una copia JSON de Economía Familiar exportada desde esta app.</p>
+      <label class="set-btn">Importar copia de Economía Familiar
+        <input type="file" id="set-import-ef" accept="application/json,.json" hidden></label>
+      <p class="set-msg" id="set-import-msg" role="status"></p>
+    </div></section>
+
+    <section><div class="card set-card">
+      <h3>Copias de seguridad</h3>
+      <p>Descarga tus datos en un archivo JSON para guardarlos donde quieras.</p>
+      <button type="button" class="set-btn" id="set-export-mf">Descargar copia de Mis Finanzas</button>
+      <button type="button" class="set-btn" id="set-export-app">Descargar copia de la app</button>
+      <p class="set-msg" id="set-export-msg" role="status"></p>
+    </div></section>
+
+    <section><div class="card set-card">
+      <h3>Configuración de Mis Finanzas</h3>
+      <p>Estos ajustes se guardan en Supabase con tus datos.</p>
+      <label class="set-field">Día de inicio de mes
+        <input type="number" id="set-ms" min="1" max="28" step="1" inputmode="numeric"></label>
+      <label class="set-field">Criterio de ahorro
+        <select id="set-crit">
+          <option value="balance">Ahorro = ingresos − gastos</option>
+          <option value="traspasos">Ahorro = traspasos a ahorro e inversión</option>
+        </select></label>
+      <button type="button" class="set-btn pri" id="set-save-cfg">Guardar configuración</button>
+      <p class="set-msg" id="set-cfg-msg" role="status"></p>
+    </div></section>
+
+    <section><div class="card set-card">
+      <h3>Cambiar contraseña</h3>
+      <p>Con tu sesión iniciada, escribe la contraseña nueva.</p>
+      <label class="set-field">Contraseña nueva
+        <input type="password" id="set-pass" minlength="6" autocomplete="new-password"></label>
+      <label class="set-field">Repite la contraseña
+        <input type="password" id="set-pass2" minlength="6" autocomplete="new-password"></label>
+      <button type="button" class="set-btn pri" id="set-save-pass">Cambiar contraseña</button>
+      <p class="set-msg" id="set-pass-msg" role="status"></p>
+    </div></section>
+    </div></div>
+  </main>
+
   <footer>Datos privados en tu cuenta.<br> no se muestra información personal.</footer>
 </div>
 
@@ -798,6 +875,7 @@
     <button type="button" role="menuitem" data-quick="dinero"><span class="q-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><span class="q-name">Dinero</span><span class="q-here">Aquí</span></button>
     <button type="button" role="menuitem" data-quick="comida"><span class="q-ic orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M2 11h20M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span><span class="q-name">Comida</span><span class="q-here">Aquí</span></button>
     <button type="button" role="menuitem" data-quick="entreno"><span class="q-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span><span class="q-name">Entreno</span><span class="q-here">Aquí</span></button>
+    <button type="button" role="menuitem" data-quick="ajustes"><span class="q-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><span class="q-name">Ajustes</span><span class="q-here">Aquí</span></button>
     <button type="button" role="menuitem" data-quick="mas"><span class="q-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="q-name">Hábitos</span><span class="q-here">Aquí</span></button>
   </div>
   <button type="button" id="quick-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="quick-menu" aria-label="Cambiar de app" title="Cambiar de app">
@@ -836,7 +914,7 @@
       if(here) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
   }
-  var APPVIEWS = {dinero:true, comida:true, entreno:true, mas:true};
+  var APPVIEWS = {dinero:true, comida:true, entreno:true, mas:true, ajustes:true};
   var currentView = "hoy", hoyScroll = 0;
   function go(view){
     if(currentView === "hoy" && view !== "hoy") hoyScroll = window.scrollY;
@@ -859,6 +937,7 @@
   document.querySelectorAll("[data-back]").forEach(function(el){
     el.addEventListener("click",function(){go("hoy");});
   });
+  window.__brainGo=go;
   syncQuick("hoy");
   navBtns[0].setAttribute("aria-current", "page");
   quickBtn.addEventListener("click",function(){
@@ -1481,6 +1560,8 @@
       liRow("mf-restore","up","#1971c2","Restaurar copia","Reemplaza los datos por los de un archivo de copia")+
       liRow("mf-export","down","#1c7ed6","Exportar movimientos","Excel/CSV con todo tu historial")+
       liRow("mf-import","up","#1098ad","Importar movimientos","Desde un CSV o una copia JSON")+'</div>';
+    h+='<div class="fsect">Cuenta</div><div class="flist" style="margin:0">'+
+      liRow("mf-settings","key","#0e7490","Ajustes","Cuenta, importar datos y cerrar sesión")+'</div>';
     h+='<p class="fnote">Datos cargados: '+MF.txs.length+' movimientos, '+MF.accounts.length+' cuentas.</p>';
     return h;
   }
@@ -1825,6 +1906,7 @@
     });
   }
   function mfAct(act){
+    if(act==="mf-settings"){if(window.__brainGo)window.__brainGo("ajustes");return;}
     if(act==="search")return openSearch();
     if(act==="new")return openEditor(null,{});
     if(act==="newacc"){
@@ -1882,7 +1964,7 @@
         '<button type="button" class="fli" data-crit="traspasos"><span class="lt">Traspasos a ahorro e inversión<small>Más lo que va a ahorro compartido</small></span>'+(M.ahorroCrit==="traspasos"?'<b class="fok">✓</b>':"")+'</button></div>'+
         '<p class="fnote">Afecta al resumen del diario y a Estadísticas → Ahorro.</p>');
       ov.querySelectorAll("[data-crit]").forEach(function(b){
-        b.addEventListener("click",function(){M.ahorroCrit=b.dataset.crit;closeSheet();renderMF();});
+        b.addEventListener("click",function(){M.ahorroCrit=b.dataset.crit;MF.set=MF.set||{};MF.set.ahorroCrit=M.ahorroCrit;if(window.__brainSaveMF)window.__brainSaveMF();closeSheet();renderMF();toast("Criterio guardado en Supabase.");});
       });
       return;
     }
@@ -1893,7 +1975,7 @@
         '<p class="fnote">Tu mes empieza el día '+M.ms+'. Cambiarlo recalcula toda la app.</p>',
         function(){
           var v=parseInt(document.getElementById("ms-v").value,10);
-          if(v>=1&&v<=28){M.ms=v;closeSheet();renderMF();toast("Mes desde el día "+v+" .");}
+          if(v>=1&&v<=28){M.ms=v;MF.set=MF.set||{};MF.set.ms=v;if(window.__brainSaveMF)window.__brainSaveMF();closeSheet();renderMF();toast("Mes desde el día "+v+", guardado en Supabase.");}
           else toast("Entre 1 y 28.");
         });
     }
@@ -1935,20 +2017,22 @@
     if(act==="mf-restore"||act==="mf-import"){
       simpleSheet(act==="mf-restore"?"Restaurar copia":"Importar movimientos",
         '<div class="fpad"><label class="fbtn pri" style="width:100%">Elegir archivo'+
-        '<input type="file" id="mf-imp-file" accept=".json,.csv,.txt" hidden></label>'+
-        '<p class="fnote" style="margin:12px 2px 0">El archivo  se lee para comprobarlo; no reemplaza ni añade datos. Aquí, restaurar sustituye todos los datos por los de la copia.</p>'+
+        '<input type="file" id="mf-imp-file" accept=".json,application/json" hidden></label>'+
+        '<p class="fnote" style="margin:12px 2px 0">Elige tu copia JSON de Mis Finanzas. Te pediré confirmación antes de sustituir los datos actuales y se guardará en Supabase.</p>'+
         '<p class="fnote" id="mf-imp-note"></p></div>');
       var f=document.getElementById("mf-imp-file");
       f.addEventListener("change",function(){
         var file=f.files[0];if(!file)return;
-        file.text().then(function(t){
+        file.text().then(async function(t){
           var note=document.getElementById("mf-imp-note");
           try{
             var j=JSON.parse(t);
-            note.textContent="Copia válida de "+(j.app||"Mis Finanzas")+" con "+((j.txs||[]).length)+" movimientos"+(j.at?", del "+String(j.at).slice(0,10):"")+".";
-          }catch(e){
-            note.textContent="Archivo leído: "+t.split(/\r?\n/).filter(Boolean).length+" líneas.";
-          }
+            if(!window.__brainImportMF)throw new Error("La importación aún no está lista. Recarga la página.");
+            note.textContent="Importando…";
+            var res=await window.__brainImportMF(j);
+            if(res&&res.cancelled){note.textContent="Importación cancelada. No se ha cambiado nada.";return;}
+            closeSheet();renderMF();toast("Copia importada: "+res.count+" movimientos guardados en Supabase.");
+          }catch(e){ note.textContent="No se pudo importar: "+e.message; }
         });
       });
       return;
@@ -2355,7 +2439,7 @@
       liRow("ef-backup","down","#2f9e44","Copia de seguridad","Descarga todos los datos en un archivo JSON")+
       liRow("ef-restore","up","#1971c2","Restaurar copia","Reemplaza los datos actuales por los de un archivo de copia")+'</div>';
     h+='<div class="fsect">Sesión</div><div class="flist" style="margin:0">'+
-      liRow("ef-login","key","#e03131","Entrar con Supabase","Vuestro hogar compartido, tras tu login")+'</div>';
+      liRow("ef-settings","key","#0e7490","Ajustes","Cuenta, importar datos y cerrar sesión")+'</div>';
     h+='<p class="fnote">Vuestros datos están guardados en Supabase y se comparten en el hogar. En la  no se lee ni se escribe nada allí.</p>';
     return h;
   }
@@ -2552,9 +2636,9 @@
   function efAct(act){
     if(act==="new")return efEditor();
     if(act==="search")return efSearch();
-    if(act==="salir"||act==="login"||act==="loglink"||act==="logreset"){
-      if(act==="salir"){F.tab="login";renderEF();return;}
-      toast("En la  no se inicia sesión.");
+    if(act==="ef-settings"||act==="salir"){if(window.__brainGo)window.__brainGo("ajustes");return;}
+    if(act==="login"||act==="loglink"||act==="logreset"){
+      if(window.__brainGo)window.__brainGo("ajustes");
       return;
     }
     if(act==="smode"){F.sm=F.sm==="m"?"y":"m";renderEF();return;}
@@ -2655,23 +2739,22 @@
     if(act==="ef-restore"){
       simpleSheet("Restaurar copia",
         '<div class="fpad"><label class="fbtn pri" style="width:100%">Elegir archivo'+
-        '<input type="file" id="ef-imp-file" accept=".json,.csv,.txt" hidden></label>'+
-        '<p class="fnote" style="margin:12px 2px 0">El archivo  se lee para comprobarlo; no reemplaza nada. Aquí, restaurar sustituye los datos por los de la copia.</p>'+
+        '<input type="file" id="ef-imp-file" accept=".json,application/json" hidden></label>'+
+        '<p class="fnote" style="margin:12px 2px 0">Elige una copia JSON de Economía Familiar exportada desde esta app. Te pediré confirmación antes de aplicarla y se guardará en Supabase.</p>'+
         '<p class="fnote" id="ef-imp-note"></p></div>');
       var ff=document.getElementById("ef-imp-file");
       ff.addEventListener("change",function(){
         var file=ff.files[0];if(!file)return;
-        file.text().then(function(t){
+        file.text().then(async function(t){
           var note=document.getElementById("ef-imp-note");
           try{
             var j=JSON.parse(t);
-            var meses=j.partidasPorMes?Object.keys(j.partidasPorMes).length:0;
-            note.textContent="Copia válida de "+(j.app||"Economía Familiar")+
-              (meses?" con partidas de "+meses+" mes"+(meses>1?"es":""):"")+
-              (j.at?", del "+String(j.at).slice(0,10):"")+".";
-          }catch(e){
-            note.textContent="Archivo leído: "+t.split(/\r?\n/).filter(Boolean).length+" líneas.";
-          }
+            if(!window.__brainImportEF)throw new Error("La importación aún no está lista. Recarga la página.");
+            note.textContent="Importando…";
+            var res=await window.__brainImportEF(j);
+            if(res&&res.cancelled){note.textContent="Importación cancelada. No se ha cambiado nada.";return;}
+            closeSheet();renderEF();toast("Copia de Economía Familiar importada y guardada en Supabase.");
+          }catch(e){ note.textContent="No se pudo importar: "+e.message; }
         });
       });
       return;
@@ -2768,12 +2851,14 @@
 
   window.__brainSetMF=function(d){
     if(!d) return;
-    if(d.cfg){MF.accounts=d.cfg.accounts||[];MF.groups=d.cfg.groups||[];MF.cats=Array.isArray(d.cfg.cats)?d.cfg.cats:[].concat(d.cfg.cats&&d.cfg.cats.e||[],d.cfg.cats&&d.cfg.cats.i||[]);MF.catBud=d.cfg.bud||{};MF.rec=d.cfg.rec||[];MF.merch=d.cfg.merch||{};MF.banks=d.cfg.banks||[];MF.set=Object.assign({},d.cfg.set||{});}
-    MF.txs=d.txs||[];MF.bud=d.bud||{};MF.pend=d.pend||[];
+    if(d.cfg){MF.accounts=d.cfg.accounts||[];MF.groups=d.cfg.groups||[];MF.cats=Array.isArray(d.cfg.cats)?d.cfg.cats:[].concat((d.cfg.cats&&d.cfg.cats.e||[]).map(function(c){return Object.assign({t:"e"},c);}), (d.cfg.cats&&d.cfg.cats.i||[]).map(function(c){return Object.assign({t:"i"},c);}));MF.catBud=d.cfg.bud||{};MF.rec=d.cfg.rec||[];MF.merch=d.cfg.merch||{};MF.banks=d.cfg.banks||{};MF.set=Object.assign({},d.cfg.set||{});}
+    MF.txs=(d.txs||[]).map(function(x){return Array.isArray(x)?x:[x.d||"",x.h||"",x.t||"e",+x.a||0,x.ac||"",x.to||"",x.c||"",x.s||"",x.n||"",x.b||"",x.m||"",x.id||""];});
+    MF.bud=d.bud||{};MF.pend=d.pend||[];
     accById={};catById={};subName={};
     MF.accounts.forEach(function(a){accById[a.id]=a;});
     MF.cats.forEach(function(c){catById[c.id]=c;subName[c.id]={};(c.subs||[]).forEach(function(x){subName[c.id][x.id]=x.n;});});
-    M.ms=(MF.set&&MF.set.ms)||1;
+    M.ms=(MF.set&&MF.set.ms)||1; M.ahorroCrit=(MF.set&&MF.set.ahorroCrit)||"balance";
+    if(window.__brainSyncSettings)window.__brainSyncSettings();
     renderMF();
   };
   window.__brainSetEF=function(data){
@@ -2813,6 +2898,10 @@
     }).join(""):'<article class="card habit"><b>Sin hábitos</b><p>Aún no hay hábitos cargados.</p></article>';
   };
   window.__brainMF=MF;
+  window.__brainMFState=function(){return {ms:M.ms,ahorroCrit:M.ahorroCrit};};
+  window.__brainApplyMFSettings=function(ms,crit){M.ms=ms;M.ahorroCrit=crit;MF.set=MF.set||{};MF.set.ms=ms;MF.set.ahorroCrit=crit;renderMF();};
+  window.__brainEFBackup=function(){return {app:"economia-familiar",v:1,at:new Date().toISOString(),partidasPorMes:F.partidasByMonth,semanasPorMes:F.semByMonth};};
+  window.__brainApplyEFBackup=function(j){if(j.partidasPorMes)F.partidasByMonth=j.partidasPorMes;if(j.semanasPorMes)F.semByMonth=j.semanasPorMes;renderEF();};
 })();
 </script>
 
@@ -2869,6 +2958,9 @@
    loadAll();
  });
  async function loadAll(){
+   var me=await sb.auth.getUser();
+   if(me.data.user) document.getElementById("set-email").textContent=me.data.user.email||"—";
+   if(window.__brainSyncSettings)window.__brainSyncSettings();
    var results=await Promise.all([
      sb.from("brain_estado").select("datos").eq("clave","mis_finanzas").maybeSingle(),
      sb.from("brain_recordatorios").select("*").order("fecha",{ascending:true,nullsFirst:false}),
@@ -2899,16 +2991,132 @@
    var f=document.getElementById("bl-import").files[0];
    if(f){ try{
      var datos=JSON.parse(await f.text());
-     if(!datos.cfg||!Array.isArray(datos.txs)) throw new Error("Esa copia no tiene el formato de Mis Finanzas.");
-     var u=await sb.auth.getUser();
-     var ins=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:datos},{onConflict:"user_id,clave"});
-     if(ins.error) throw ins.error;
-     msg.textContent="Copia importada.";
+     var res=await window.__brainImportMF(datos);
+     msg.textContent=res.cancelled?"Importación cancelada.":"Copia importada: "+res.count+" movimientos.";
    }catch(err){ msg.textContent="Login correcto, pero la importación falló: "+err.message; return; } }
    loadAll(); });
+ function mfBackupObject(){
+   var MF=window.__brainMF||{};
+   var catsE=(MF.cats||[]).filter(function(c){return c.t==="e";}).map(function(c){var o={id:c.id,n:c.n,i:c.i,k:c.k};if(c.subs&&c.subs.length)o.subs=c.subs;return o;});
+   var catsI=(MF.cats||[]).filter(function(c){return c.t==="i";}).map(function(c){var o={id:c.id,n:c.n,i:c.i,k:c.k};if(c.subs&&c.subs.length)o.subs=c.subs;return o;});
+   return {app:"mis-finanzas",v:1,at:new Date().toISOString(),
+     cfg:{accounts:MF.accounts||[],groups:MF.groups||[],cats:{e:catsE,i:catsI},bud:MF.catBud||{},
+          rec:MF.rec||[],banks:MF.banks||{},merch:MF.merch||{},set:MF.set||{}},
+     txs:(MF.txs||[]).map(function(x){ if(!Array.isArray(x))return x;
+       var o={id:x[11],t:x[2],d:x[0],h:x[1],a:x[3],ac:x[4]};
+       if(x[5])o.to=x[5]; if(x[6])o.c=x[6]; if(x[7])o.s=x[7];
+       if(x[8])o.n=x[8]; if(x[9])o.b=x[9]; if(x[10])o.m=x[10]; return o; }),
+     pend:MF.pend||[],bud:MF.bud||{}};
+ }
+ function downloadJSON(name,obj){
+   var a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));
+   a.download=name;document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+ }
  window.__brainSaveMF=async function(){ var u=await sb.auth.getUser(); if(!u.data.user||!window.__brainMF) return;
-   var MF=window.__brainMF;
-   await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:{cfg:{accounts:MF.accounts,groups:MF.groups,cats:MF.cats,rec:MF.rec,merch:MF.merch,set:MF.set},txs:MF.txs,bud:MF.bud}},{onConflict:"user_id,clave"}); };
+   var r=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:mfBackupObject()},{onConflict:"user_id,clave"});
+   if(r.error) throw r.error; };
+ window.__brainImportMF=async function(datos){
+   if(!datos||!datos.cfg||!Array.isArray(datos.txs)) throw new Error("Esa copia no tiene el formato de Mis Finanzas (faltan cfg o txs).");
+   var u=await sb.auth.getUser(); if(!u.data.user) throw new Error("Inicia sesión primero.");
+   var fecha=datos.at?String(datos.at).slice(0,10):"sin fecha";
+   if(!window.confirm("Importar la copia de Mis Finanzas del "+fecha+" con "+datos.txs.length+" movimientos?\n\nSustituirá los datos actuales de Mis Finanzas en Supabase.")) return {cancelled:true,count:0};
+   var ins=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"mis_finanzas",datos:datos},{onConflict:"user_id,clave"});
+   if(ins.error) throw ins.error;
+   var rows=datos.txs.map(function(x){ return Array.isArray(x)
+     ? {id:String(x[11]||""),user_id:u.data.user.id,fecha:x[0]||null,importe:+x[3]||0,categoria:x[6]||null,cuenta:x[4]||null,nota:x[8]||x[10]||null,datos:{t:x[2],h:x[1],to:x[5],s:x[7],b:x[9],m:x[10]}}
+     : {id:String(x.id||""),user_id:u.data.user.id,fecha:x.d||null,importe:+x.a||0,categoria:x.c||null,cuenta:x.ac||null,nota:x.n||x.m||null,datos:x}; })
+     .filter(function(r){return r.id;});
+   for(var i=0;i<rows.length;i+=500){
+     var up=await sb.from("brain_mf_movimientos").upsert(rows.slice(i,i+500),{onConflict:"user_id,id"});
+     if(up.error) throw new Error("La copia se guardó, pero falló el índice de movimientos: "+up.error.message);
+   }
+   if(window.__brainSetMF)window.__brainSetMF(datos);
+   return {cancelled:false,count:datos.txs.length};
+ };
+ window.__brainImportEF=async function(j){
+   if(!j||(!j.partidasPorMes&&!j.semanasPorMes)) throw new Error("Esa copia no tiene el formato de Economía Familiar de esta app.");
+   var u=await sb.auth.getUser(); if(!u.data.user) throw new Error("Inicia sesión primero.");
+   var meses=j.partidasPorMes?Object.keys(j.partidasPorMes).length:0;
+   if(!window.confirm("Importar la copia de Economía Familiar"+(j.at?" del "+String(j.at).slice(0,10):"")+" con partidas de "+meses+" meses?\n\nSe guardará en Supabase y se aplicará en la app.")) return {cancelled:true};
+   var ins=await sb.from("brain_estado").upsert({user_id:u.data.user.id,clave:"economia_familiar_copia",datos:j},{onConflict:"user_id,clave"});
+   if(ins.error) throw ins.error;
+   if(window.__brainApplyEFBackup)window.__brainApplyEFBackup(j);
+   return {cancelled:false};
+ };
+ window.__brainSyncSettings=function(){
+   var st=window.__brainMFState?window.__brainMFState():{ms:1,ahorroCrit:"balance"};
+   var ms=document.getElementById("set-ms"), crit=document.getElementById("set-crit");
+   if(ms)ms.value=st.ms; if(crit)crit.value=st.ahorroCrit;
+ };
+ document.getElementById("set-signout").addEventListener("click",async function(){
+   if(!window.confirm("¿Cerrar sesión en Cristian's Brain?"))return;
+   await sb.auth.signOut();
+   document.getElementById("bl-pass").value="";
+   document.getElementById("set-email").textContent="—";
+   document.body.classList.add("locked");
+   gate.style.display="flex"; loginForm.style.display="block"; recoveryForm.style.display="none";
+   msg.textContent="Sesión cerrada.";
+ });
+ document.getElementById("set-import-mf").addEventListener("change",async function(e){
+   var f=e.target.files[0], m=document.getElementById("set-import-msg"); if(!f)return;
+   m.textContent="Leyendo la copia…";
+   try{ var res=await window.__brainImportMF(JSON.parse(await f.text()));
+     m.textContent=res.cancelled?"Importación cancelada. No se ha cambiado nada.":"Copia importada: "+res.count+" movimientos guardados en Supabase.";
+   }catch(err){ m.textContent="No se pudo importar: "+err.message; }
+   e.target.value="";
+ });
+ document.getElementById("set-import-ef").addEventListener("change",async function(e){
+   var f=e.target.files[0], m=document.getElementById("set-import-msg"); if(!f)return;
+   m.textContent="Leyendo la copia…";
+   try{ var res=await window.__brainImportEF(JSON.parse(await f.text()));
+     m.textContent=res.cancelled?"Importación cancelada. No se ha cambiado nada.":"Copia de Economía Familiar importada y guardada en Supabase.";
+   }catch(err){ m.textContent="No se pudo importar: "+err.message; }
+   e.target.value="";
+ });
+ document.getElementById("set-export-mf").addEventListener("click",function(){
+   downloadJSON("mis-finanzas-copia.json",mfBackupObject());
+   document.getElementById("set-export-msg").textContent="Copia de Mis Finanzas descargada.";
+ });
+ document.getElementById("set-export-app").addEventListener("click",async function(){
+   var m=document.getElementById("set-export-msg"); m.textContent="Preparando la copia…";
+   try{
+     var u=await sb.auth.getUser();
+     var estado=await sb.from("brain_estado").select("clave,datos,actualizado_en");
+     var rec=await sb.from("brain_recordatorios").select("*");
+     var hab=await sb.from("brain_habitos").select("*");
+     var reg=await sb.from("brain_habitos_registro").select("*");
+     downloadJSON("cristians-brain-copia.json",{app:"cristians-brain",v:1,at:new Date().toISOString(),
+       cuenta:u.data.user?u.data.user.email:null,
+       misFinanzas:mfBackupObject(),
+       economiaFamiliar:window.__brainEFBackup?window.__brainEFBackup():null,
+       estado:estado.data||[],recordatorios:rec.data||[],habitos:hab.data||[],habitosRegistro:reg.data||[]});
+     m.textContent="Copia de la app descargada.";
+   }catch(err){ m.textContent="No se pudo descargar: "+err.message; }
+ });
+ document.getElementById("set-save-cfg").addEventListener("click",async function(){
+   var m=document.getElementById("set-cfg-msg");
+   var ms=parseInt(document.getElementById("set-ms").value,10);
+   var crit=document.getElementById("set-crit").value;
+   if(!(ms>=1&&ms<=28)){m.textContent="El día de inicio de mes debe estar entre 1 y 28.";return;}
+   m.textContent="Guardando…";
+   try{ if(window.__brainApplyMFSettings)window.__brainApplyMFSettings(ms,crit);
+     await window.__brainSaveMF();
+     m.textContent="Configuración guardada en Supabase: mes desde el día "+ms+".";
+   }catch(err){ m.textContent="No se pudo guardar: "+err.message; }
+ });
+ document.getElementById("set-save-pass").addEventListener("click",async function(){
+   var m=document.getElementById("set-pass-msg");
+   var p1=document.getElementById("set-pass").value, p2=document.getElementById("set-pass2").value;
+   if(p1.length<6){m.textContent="La contraseña debe tener al menos 6 caracteres.";return;}
+   if(p1!==p2){m.textContent="Las contraseñas no coinciden. Revísalas e inténtalo otra vez.";return;}
+   m.textContent="Cambiando la contraseña…";
+   var r=await sb.auth.updateUser({password:p1});
+   if(r.error){m.textContent="No se pudo cambiar: "+r.error.message;return;}
+   document.getElementById("set-pass").value="";document.getElementById("set-pass2").value="";
+   m.textContent="Contraseña cambiada.";
+ });
 })();
 </script>
 </body>
